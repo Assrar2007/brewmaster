@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="844" viewBox="0 0 390 844" fill="none">
+<g clip-path="url(#clip0_41_2825)">
+<g clip-path="url(#clip3_41_2825)">
+<rect x="270.5" y="243.9" width="40" height="40" transform="rotate(38 270.5 243.9)" fill="url(#pattern5_41_2825)" />
+</g>
+</g>
+<defs>
+<pattern id="pattern5_41_2825" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image5_41_2825" transform="scale(0.000976562)" />
+</pattern>
+<clipPath id="clip0_41_2825">
+<rect width="390" height="844" fill="white" />
+</clipPath>
+<clipPath id="clip3_41_2825">
+<rect width="365" height="330" fill="white" transform="translate(15 234)" />
+</clipPath>
+<image id="image5_41_2825" width="1024" height="1024" preserveAspectRatio="none" xlink:href="../../images/508e05451217fed2ba8afc4c6e3bc437bd23f4c916d5572d89677790761db9b8.png" />
+</defs>
+</svg>

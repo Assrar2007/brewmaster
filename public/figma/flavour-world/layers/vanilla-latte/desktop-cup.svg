@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+<g clip-path="url(#clip0_41_2621)">
+<g clip-path="url(#clip1_41_2621)">
+<mask id="mask0_41_2621" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="766" y="144" width="434" height="595">
+<g clip-path="url(#clip2_41_2621)">
+<path d="M855.365 211.135C866.85 183.368 938.895 169.798 1012.44 172.552C1064.34 174.159 1107.63 183.087 1129.17 198.436C1147.25 211.402 1148.21 224.806 1146.12 239.677C1153.05 251.077 1155.35 268.46 1149.26 278.03C1146.1 287.063 1138.01 290.666 1130.98 293.469L1128.81 679.862C1129.77 693.266 1107.88 700.616 1086.39 705.178L919.67 704.494C899.498 706.398 885.28 699.661 884.32 686.257L841.358 297.311C826.471 288.584 822.723 274.789 833.701 257.376C836.72 242.635 846.507 226.95 854.189 219.5L855.365 211.135Z" fill="white" />
+</g>
+</mask>
+<g mask="url(#mask0_41_2621)">
+<rect x="455.731" y="-74.4227" width="1569.14" height="883.14" transform="rotate(8 455.731 -74.4227)" fill="url(#pattern1_41_2621)" />
+</g>
+</g>
+</g>
+<defs>
+<pattern id="pattern1_41_2621" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image1_41_2621" transform="scale(0.000598105 0.0010627)" />
+</pattern>
+<clipPath id="clip0_41_2621">
+<rect width="1440" height="900" fill="white" />
+</clipPath>
+<clipPath id="clip1_41_2621">
+<rect width="360.419" height="550" fill="white" transform="translate(843 144) rotate(8)" />
+</clipPath>
+<clipPath id="clip2_41_2621">
+<rect width="360.419" height="550" fill="white" transform="translate(843 144) rotate(8)" />
+</clipPath>
+<image id="image1_41_2621" width="1672" height="941" preserveAspectRatio="none" xlink:href="../../images/original-cup-pixels-7e1505cb3b18.png" />
+</defs>
+</svg>

@@ -1,0 +1,537 @@
+{
+  "sourceFileKey": "K3xRdUkwAanZnbUZthIBNg",
+  "frames": {
+    "desktop": {
+      "classic-espresso": {
+        "width": 1440.0,
+        "height": 900.0,
+        "cup": {
+          "x": 766.0,
+          "y": 144.0,
+          "width": 487.0,
+          "height": 603.0
+        },
+        "ingredients": [
+          {
+            "x": 882.0,
+            "y": 613.75,
+            "width": 56.0,
+            "height": 56.0,
+            "transform": "rotate(67 882 613.75)",
+            "rotation": 67.0,
+            "originX": 61.25000000000001,
+            "originY": 68.19444444444444
+          },
+          {
+            "x": 1280.25,
+            "y": 445.0,
+            "width": 104.0,
+            "height": 104.0,
+            "transform": "rotate(-17 1280.25 445)",
+            "rotation": -17.0,
+            "originX": 88.90625,
+            "originY": 49.44444444444444
+          },
+          {
+            "x": 1192.5,
+            "y": 113.75,
+            "width": 76.0,
+            "height": 76.0,
+            "transform": "rotate(38 1192.5 113.75)",
+            "rotation": 38.0,
+            "originX": 82.8125,
+            "originY": 12.63888888888889
+          },
+          {
+            "x": 767.25,
+            "y": 307.5,
+            "width": 90.0,
+            "height": 90.0,
+            "transform": "rotate(-25 767.25 307.5)",
+            "rotation": -25.0,
+            "originX": 53.28125,
+            "originY": 34.166666666666664
+          }
+        ],
+        "figmaNodeId": "41:2486",
+        "assets": [
+          "desktop-background.svg",
+          "desktop-foreground.svg",
+          "desktop-cup.svg",
+          "desktop-shadow.svg",
+          "desktop-back-splash.svg",
+          "desktop-front-splash.svg",
+          "desktop-particles.svg",
+          "desktop-ingredient-1.svg",
+          "desktop-ingredient-2.svg",
+          "desktop-ingredient-3.svg",
+          "desktop-ingredient-4.svg"
+        ]
+      },
+      "dark-mocha": {
+        "width": 1440.0,
+        "height": 900.0,
+        "cup": {
+          "x": 766.0,
+          "y": 144.0,
+          "width": 463.0,
+          "height": 599.0
+        },
+        "ingredients": [
+          {
+            "x": 882.0,
+            "y": 613.75,
+            "width": 56.0,
+            "height": 56.0,
+            "transform": "rotate(67 882 613.75)",
+            "rotation": 67.0,
+            "originX": 61.25000000000001,
+            "originY": 68.19444444444444
+          },
+          {
+            "x": 1280.25,
+            "y": 445.0,
+            "width": 104.0,
+            "height": 104.0,
+            "transform": "rotate(-17 1280.25 445)",
+            "rotation": -17.0,
+            "originX": 88.90625,
+            "originY": 49.44444444444444
+          },
+          {
+            "x": 1192.5,
+            "y": 113.75,
+            "width": 76.0,
+            "height": 76.0,
+            "transform": "rotate(38 1192.5 113.75)",
+            "rotation": 38.0,
+            "originX": 82.8125,
+            "originY": 12.63888888888889
+          },
+          {
+            "x": 767.25,
+            "y": 307.5,
+            "width": 90.0,
+            "height": 90.0,
+            "transform": "rotate(-25 767.25 307.5)",
+            "rotation": -25.0,
+            "originX": 53.28125,
+            "originY": 34.166666666666664
+          }
+        ],
+        "figmaNodeId": "41:2754",
+        "assets": [
+          "desktop-background.svg",
+          "desktop-foreground.svg",
+          "desktop-cup.svg",
+          "desktop-shadow.svg",
+          "desktop-back-splash.svg",
+          "desktop-front-splash.svg",
+          "desktop-particles.svg",
+          "desktop-ingredient-1.svg",
+          "desktop-ingredient-2.svg",
+          "desktop-ingredient-3.svg",
+          "desktop-ingredient-4.svg"
+        ]
+      },
+      "hazelnut-blend": {
+        "width": 1440.0,
+        "height": 900.0,
+        "cup": {
+          "x": 766.0,
+          "y": 144.0,
+          "width": 464.0,
+          "height": 599.0
+        },
+        "ingredients": [
+          {
+            "x": 882.0,
+            "y": 613.75,
+            "width": 56.0,
+            "height": 56.0,
+            "transform": "rotate(67 882 613.75)",
+            "rotation": 67.0,
+            "originX": 61.25000000000001,
+            "originY": 68.19444444444444
+          },
+          {
+            "x": 1280.25,
+            "y": 445.0,
+            "width": 104.0,
+            "height": 104.0,
+            "transform": "rotate(-17 1280.25 445)",
+            "rotation": -17.0,
+            "originX": 88.90625,
+            "originY": 49.44444444444444
+          },
+          {
+            "x": 1192.5,
+            "y": 113.75,
+            "width": 76.0,
+            "height": 76.0,
+            "transform": "rotate(38 1192.5 113.75)",
+            "rotation": 38.0,
+            "originX": 82.8125,
+            "originY": 12.63888888888889
+          },
+          {
+            "x": 767.25,
+            "y": 307.5,
+            "width": 90.0,
+            "height": 90.0,
+            "transform": "rotate(-25 767.25 307.5)",
+            "rotation": -25.0,
+            "originX": 53.28125,
+            "originY": 34.166666666666664
+          }
+        ],
+        "figmaNodeId": "41:2887",
+        "assets": [
+          "desktop-background.svg",
+          "desktop-foreground.svg",
+          "desktop-cup.svg",
+          "desktop-shadow.svg",
+          "desktop-back-splash.svg",
+          "desktop-front-splash.svg",
+          "desktop-particles.svg",
+          "desktop-ingredient-1.svg",
+          "desktop-ingredient-2.svg",
+          "desktop-ingredient-3.svg",
+          "desktop-ingredient-4.svg"
+        ]
+      },
+      "vanilla-latte": {
+        "width": 1440.0,
+        "height": 900.0,
+        "cup": {
+          "x": 766.0,
+          "y": 144.0,
+          "width": 434.0,
+          "height": 595.0
+        },
+        "ingredients": [
+          {
+            "x": 882.0,
+            "y": 613.75,
+            "width": 56.0,
+            "height": 56.0,
+            "transform": "rotate(67 882 613.75)",
+            "rotation": 67.0,
+            "originX": 61.25000000000001,
+            "originY": 68.19444444444444
+          },
+          {
+            "x": 1280.25,
+            "y": 445.0,
+            "width": 104.0,
+            "height": 104.0,
+            "transform": "rotate(-17 1280.25 445)",
+            "rotation": -17.0,
+            "originX": 88.90625,
+            "originY": 49.44444444444444
+          },
+          {
+            "x": 1192.5,
+            "y": 113.75,
+            "width": 76.0,
+            "height": 76.0,
+            "transform": "rotate(38 1192.5 113.75)",
+            "rotation": 38.0,
+            "originX": 82.8125,
+            "originY": 12.63888888888889
+          },
+          {
+            "x": 767.25,
+            "y": 307.5,
+            "width": 90.0,
+            "height": 90.0,
+            "transform": "rotate(-25 767.25 307.5)",
+            "rotation": -25.0,
+            "originX": 53.28125,
+            "originY": 34.166666666666664
+          }
+        ],
+        "figmaNodeId": "41:2621",
+        "assets": [
+          "desktop-background.svg",
+          "desktop-foreground.svg",
+          "desktop-cup.svg",
+          "desktop-shadow.svg",
+          "desktop-back-splash.svg",
+          "desktop-front-splash.svg",
+          "desktop-particles.svg",
+          "desktop-ingredient-1.svg",
+          "desktop-ingredient-2.svg",
+          "desktop-ingredient-3.svg",
+          "desktop-ingredient-4.svg"
+        ]
+      }
+    },
+    "mobile": {
+      "classic-espresso": {
+        "width": 390.0,
+        "height": 844.0,
+        "cup": {
+          "x": 49.0,
+          "y": 257.0,
+          "width": 252.0,
+          "height": 311.0
+        },
+        "ingredients": [
+          {
+            "x": 102.6,
+            "y": 507.9,
+            "width": 32.0,
+            "height": 32.0,
+            "transform": "rotate(67 102.6 507.9)",
+            "rotation": 67.0,
+            "originX": 26.307692307692303,
+            "originY": 60.17772511848341
+          },
+          {
+            "x": 317.95,
+            "y": 418.8,
+            "width": 53.0,
+            "height": 53.0,
+            "transform": "rotate(-17 317.95 418.8)",
+            "rotation": -17.0,
+            "originX": 81.52564102564102,
+            "originY": 49.62085308056872
+          },
+          {
+            "x": 270.5,
+            "y": 243.9,
+            "width": 40.0,
+            "height": 40.0,
+            "transform": "rotate(38 270.5 243.9)",
+            "rotation": 38.0,
+            "originX": 69.35897435897435,
+            "originY": 28.898104265402846
+          },
+          {
+            "x": 40.55,
+            "y": 346.2,
+            "width": 42.0,
+            "height": 42.0,
+            "transform": "rotate(-25 40.55 346.2)",
+            "rotation": -25.0,
+            "originX": 10.397435897435898,
+            "originY": 41.018957345971565
+          }
+        ],
+        "figmaNodeId": "41:2558",
+        "assets": [
+          "mobile-background.svg",
+          "mobile-foreground.svg",
+          "mobile-cup.svg",
+          "mobile-shadow.svg",
+          "mobile-back-splash.svg",
+          "mobile-front-splash.svg",
+          "mobile-particles.svg",
+          "mobile-ingredient-1.svg",
+          "mobile-ingredient-2.svg",
+          "mobile-ingredient-3.svg",
+          "mobile-ingredient-4.svg"
+        ]
+      },
+      "dark-mocha": {
+        "width": 390.0,
+        "height": 844.0,
+        "cup": {
+          "x": 49.0,
+          "y": 257.0,
+          "width": 239.0,
+          "height": 310.0
+        },
+        "ingredients": [
+          {
+            "x": 102.6,
+            "y": 507.9,
+            "width": 32.0,
+            "height": 32.0,
+            "transform": "rotate(67 102.6 507.9)",
+            "rotation": 67.0,
+            "originX": 26.307692307692303,
+            "originY": 60.17772511848341
+          },
+          {
+            "x": 317.95,
+            "y": 418.8,
+            "width": 53.0,
+            "height": 53.0,
+            "transform": "rotate(-17 317.95 418.8)",
+            "rotation": -17.0,
+            "originX": 81.52564102564102,
+            "originY": 49.62085308056872
+          },
+          {
+            "x": 270.5,
+            "y": 243.9,
+            "width": 40.0,
+            "height": 40.0,
+            "transform": "rotate(38 270.5 243.9)",
+            "rotation": 38.0,
+            "originX": 69.35897435897435,
+            "originY": 28.898104265402846
+          },
+          {
+            "x": 40.55,
+            "y": 346.2,
+            "width": 42.0,
+            "height": 42.0,
+            "transform": "rotate(-25 40.55 346.2)",
+            "rotation": -25.0,
+            "originX": 10.397435897435898,
+            "originY": 41.018957345971565
+          }
+        ],
+        "figmaNodeId": "41:2825",
+        "assets": [
+          "mobile-background.svg",
+          "mobile-foreground.svg",
+          "mobile-cup.svg",
+          "mobile-shadow.svg",
+          "mobile-back-splash.svg",
+          "mobile-front-splash.svg",
+          "mobile-particles.svg",
+          "mobile-ingredient-1.svg",
+          "mobile-ingredient-2.svg",
+          "mobile-ingredient-3.svg",
+          "mobile-ingredient-4.svg"
+        ]
+      },
+      "hazelnut-blend": {
+        "width": 390.0,
+        "height": 844.0,
+        "cup": {
+          "x": 49.0,
+          "y": 257.0,
+          "width": 240.0,
+          "height": 310.0
+        },
+        "ingredients": [
+          {
+            "x": 102.6,
+            "y": 507.9,
+            "width": 32.0,
+            "height": 32.0,
+            "transform": "rotate(67 102.6 507.9)",
+            "rotation": 67.0,
+            "originX": 26.307692307692303,
+            "originY": 60.17772511848341
+          },
+          {
+            "x": 317.95,
+            "y": 418.8,
+            "width": 53.0,
+            "height": 53.0,
+            "transform": "rotate(-17 317.95 418.8)",
+            "rotation": -17.0,
+            "originX": 81.52564102564102,
+            "originY": 49.62085308056872
+          },
+          {
+            "x": 270.5,
+            "y": 243.9,
+            "width": 40.0,
+            "height": 40.0,
+            "transform": "rotate(38 270.5 243.9)",
+            "rotation": 38.0,
+            "originX": 69.35897435897435,
+            "originY": 28.898104265402846
+          },
+          {
+            "x": 40.55,
+            "y": 346.2,
+            "width": 42.0,
+            "height": 42.0,
+            "transform": "rotate(-25 40.55 346.2)",
+            "rotation": -25.0,
+            "originX": 10.397435897435898,
+            "originY": 41.018957345971565
+          }
+        ],
+        "figmaNodeId": "41:2958",
+        "assets": [
+          "mobile-background.svg",
+          "mobile-foreground.svg",
+          "mobile-cup.svg",
+          "mobile-shadow.svg",
+          "mobile-back-splash.svg",
+          "mobile-front-splash.svg",
+          "mobile-particles.svg",
+          "mobile-ingredient-1.svg",
+          "mobile-ingredient-2.svg",
+          "mobile-ingredient-3.svg",
+          "mobile-ingredient-4.svg"
+        ]
+      },
+      "vanilla-latte": {
+        "width": 390.0,
+        "height": 844.0,
+        "cup": {
+          "x": 49.0,
+          "y": 257.0,
+          "width": 225.0,
+          "height": 308.0
+        },
+        "ingredients": [
+          {
+            "x": 102.6,
+            "y": 507.9,
+            "width": 32.0,
+            "height": 32.0,
+            "transform": "rotate(67 102.6 507.9)",
+            "rotation": 67.0,
+            "originX": 26.307692307692303,
+            "originY": 60.17772511848341
+          },
+          {
+            "x": 317.95,
+            "y": 418.8,
+            "width": 53.0,
+            "height": 53.0,
+            "transform": "rotate(-17 317.95 418.8)",
+            "rotation": -17.0,
+            "originX": 81.52564102564102,
+            "originY": 49.62085308056872
+          },
+          {
+            "x": 270.5,
+            "y": 243.9,
+            "width": 40.0,
+            "height": 40.0,
+            "transform": "rotate(38 270.5 243.9)",
+            "rotation": 38.0,
+            "originX": 69.35897435897435,
+            "originY": 28.898104265402846
+          },
+          {
+            "x": 40.55,
+            "y": 346.2,
+            "width": 42.0,
+            "height": 42.0,
+            "transform": "rotate(-25 40.55 346.2)",
+            "rotation": -25.0,
+            "originX": 10.397435897435898,
+            "originY": 41.018957345971565
+          }
+        ],
+        "figmaNodeId": "41:2692",
+        "assets": [
+          "mobile-background.svg",
+          "mobile-foreground.svg",
+          "mobile-cup.svg",
+          "mobile-shadow.svg",
+          "mobile-back-splash.svg",
+          "mobile-front-splash.svg",
+          "mobile-particles.svg",
+          "mobile-ingredient-1.svg",
+          "mobile-ingredient-2.svg",
+          "mobile-ingredient-3.svg",
+          "mobile-ingredient-4.svg"
+        ]
+      }
+    }
+  }
+}

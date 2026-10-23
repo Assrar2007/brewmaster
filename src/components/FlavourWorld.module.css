@@ -1,0 +1,171 @@
+.scrollSection {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 0;
+}
+
+.desktopSection { height: 192svh; }
+.mobileSection { height: 220svh; }
+
+.stickyViewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #28170f;
+}
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+}
+
+.artboard {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.background { z-index: 0; }
+.shadow { z-index: 1; }
+.backSplash { z-index: 2; }
+.particles { z-index: 3; }
+.cupFlight {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+.cupFloat {
+  position: absolute;
+  inset: 0;
+}
+.cup { z-index: 4; }
+.frontSplash { z-index: 5; }
+.ingredientSet { position: absolute; z-index: 6; inset: 0; pointer-events: none; }
+.ingredient { z-index: 6; }
+.foreground { z-index: 10; }
+
+.controls {
+  z-index: 30;
+  pointer-events: none;
+}
+
+.exploreButton {
+  position: absolute;
+  top: 606px;
+  left: 64px;
+  display: flex;
+  width: 184px;
+  height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 23px;
+  border-radius: 4px;
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font-family: var(--bm-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: filter 180ms ease;
+}
+
+.exploreButton:hover { filter: brightness(1.05); }
+.exploreButton:focus-visible { outline: 2px solid #caa77a; outline-offset: 3px; }
+.exploreButton img { width: 16px; height: 16px; }
+
+.selector {
+  position: absolute;
+  top: 770px;
+  left: 64px;
+  display: grid;
+  width: 1312px;
+  height: 84px;
+  grid-template-columns: repeat(4, 307px);
+  gap: 28px;
+  pointer-events: auto;
+}
+
+.flavourTab {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flavourTab:focus-visible { outline: 2px solid #f7ebd8; outline-offset: 3px; }
+
+.screenReaderCopy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 767px) {
+  .exploreButton {
+    top: 681px;
+    left: 24px;
+    width: 156px;
+    height: 44px;
+    padding: 0 13px 0 18px;
+    font-size: 11px;
+  }
+
+  .exploreButton img { width: 14px; height: 14px; }
+
+  .selector {
+    top: 778px;
+    left: 24px;
+    width: 342px;
+    height: 52px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exploreButton { transition: none; }
+}

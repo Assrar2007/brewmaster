@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+<g clip-path="url(#clip0_41_2621)">
+<circle opacity="0.6" cx="1333.4" cy="403.7" r="1" fill="#CAA77A" />
+<circle opacity="0.6" cx="1181.6" cy="204.2" r="1" fill="#CAA77A" />
+<circle opacity="0.6" cx="891.8" cy="597.5" r="1" fill="#CAA77A" />
+<circle opacity="0.6" cx="1134.3" cy="644.1" r="2" fill="#CAA77A" />
+<circle opacity="0.6" cx="1299.4" cy="535.3" r="1.5" fill="#CAA77A" />
+<circle opacity="0.6" cx="727.2" cy="478.8" r="2" fill="#CAA77A" />
+<circle opacity="0.6" cx="1293.5" cy="245.6" r="2.5" fill="#CAA77A" />
+<circle opacity="0.6" cx="1112.6" cy="141.5" r="1" fill="#CAA77A" />
+<circle opacity="0.6" cx="837.6" cy="159.6" r="2" fill="#CAA77A" />
+<circle opacity="0.6" cx="740.5" cy="227.5" r="1.5" fill="#CAA77A" />
+</g>
+<defs>
+<clipPath id="clip0_41_2621">
+<rect width="1440" height="900" fill="white" />
+</clipPath>
+</defs>
+</svg>
