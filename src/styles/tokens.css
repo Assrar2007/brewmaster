@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light;
+
+  --bm-cream: #f6ebd9;
+  --bm-hero-cream: #f6e5cb;
+  --bm-ivory: #f7ebd8;
+  --bm-espresso: #362014;
+  --bm-roast: #28170f;
+  --bm-caramel: #874526;
+  --bm-gold: #caa77a;
+  --bm-hero-copy: #fff5e4;
+  --bm-mobile-copy: #49301d;
+  --bm-muted-copy: #80634d;
+
+  --bm-serif: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --bm-sans: "Inter Variable", Inter, Arial, sans-serif;
+}
