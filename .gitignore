@@ -2,3 +2,4 @@ node_modules/
 dist/
 .tmp/
 *.local
+assets/source-media/brewing/
