@@ -174,18 +174,18 @@ export default function DesktopHero() {
   const { viewportRef, stageStyle } = useScaledCanvas(1440, 900);
   return (
     <section className={styles.viewport} ref={viewportRef} aria-label="BrewMaster desktop home hero">
+      <motion.div
+        className={styles.environment}
+        initial={reduceMotion ? finalBackground : desktopBackgroundMotion.initial}
+        animate={reduceMotion ? finalBackground : desktopBackgroundMotion.animate}
+        transition={reduceMotion ? undefined : desktopBackgroundMotion.transition}
+        aria-hidden="true"
+      >
+        <img src={backgroundUrl} alt="" draggable={false} />
+      </motion.div>
+
       <div className={styles.stage} style={stageStyle}>
         <div className={styles.heroArtboard}>
-          <motion.div
-            className={styles.environment}
-            initial={reduceMotion ? finalBackground : desktopBackgroundMotion.initial}
-            animate={reduceMotion ? finalBackground : desktopBackgroundMotion.animate}
-            transition={reduceMotion ? undefined : desktopBackgroundMotion.transition}
-            aria-hidden="true"
-          >
-            <img src={backgroundUrl} alt="" draggable={false} />
-          </motion.div>
-
           {cups.map((cup) => <DesktopCup key={cup.name} cup={cup} reduceMotion={reduceMotion} />)}
 
           <motion.header

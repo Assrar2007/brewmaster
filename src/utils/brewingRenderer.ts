@@ -185,13 +185,6 @@ export function createBrewingRenderer(
       const coverWidth = image.naturalWidth * scaleCover;
       const coverHeight = image.naturalHeight * scaleCover;
       context.drawImage(image, (width - coverWidth) / 2, (height - coverHeight) / 2, coverWidth, coverHeight);
-      context.fillStyle = "rgba(23, 13, 8, 0.34)";
-      context.fillRect(0, 0, width, height);
-
-      const scaleContain = Math.min(width / image.naturalWidth, height / image.naturalHeight);
-      const imageWidth = image.naturalWidth * scaleContain;
-      const imageHeight = image.naturalHeight * scaleContain;
-      context.drawImage(image, (width - imageWidth) / 2, (height - imageHeight) / 2, imageWidth, imageHeight);
       if (targetFrame === record.frame && targetKey === keyFor(record.flavor, record.frame)) {
         touch(targetKey, record);
         reportLoading(false);

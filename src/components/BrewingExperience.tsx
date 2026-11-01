@@ -163,12 +163,19 @@ export default function BrewingExperience() {
   });
 
   const selectFlavor = useCallback((id: FlavorId, focus = false) => {
+    if (id === flavorRef.current) return;
+    flavorRef.current = id;
+    progressRef.current = 0;
+    setProgressPercent(0);
     setActiveId(id);
+    rendererRef.current?.update(id, 0, reducedMotion);
+    const section = sectionRef.current;
+    if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
     if (focus) {
       const index = flavorCopy.findIndex((flavor) => flavor.id === id);
       tabRefs.current[index]?.focus({ preventScroll: true });
     }
-  }, []);
+  }, [reducedMotion]);
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null;
@@ -198,19 +205,23 @@ export default function BrewingExperience() {
           aria-label={`${activeFlavor.name} brewing sequence, frame ${Math.round((progressPercent / 100) * ((manifest?.flavors[activeId]?.frameCount ?? 1) - 1)) + 1} of ${manifest?.flavors[activeId]?.frameCount ?? "loading"}`}
         />
         <motion.div
-          className={styles.originalCup}
+          className={styles.finalScene}
           style={{
             opacity: reducedMotion ? 1 : endingBlend,
+            backgroundImage: `url("/figma/flavour-world/layers/${activeId}/${mobile ? "mobile" : "desktop"}-background.svg")`,
           }}
           aria-hidden="true"
         >
-          <object
-            className={styles.originalCupArt}
-            data={`/figma/flavour-world/layers/${activeId}/${mobile ? "mobile" : "desktop"}-cup.svg`}
-            type="image/svg+xml"
-            aria-hidden="true"
-            tabIndex={-1}
-          />
+          {(["shadow", "back-splash", "particles", "cup", "front-splash"] as const).map((layer) => (
+            <object
+              key={`${activeId}-${layer}`}
+              className={styles.finalLayer}
+              data={`/figma/flavour-world/layers/${activeId}/${mobile ? "mobile" : "desktop"}-${layer}.svg`}
+              type="image/svg+xml"
+              aria-hidden="true"
+              tabIndex={-1}
+            />
+          ))}
         </motion.div>
         <div className={styles.vignette} aria-hidden="true" />
 

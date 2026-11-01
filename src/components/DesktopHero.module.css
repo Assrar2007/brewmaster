@@ -10,6 +10,7 @@
 
 .stage {
   position: absolute;
+  z-index: 1;
   top: 50%;
   left: 50%;
   width: 1440px;
@@ -23,12 +24,13 @@
   width: 1440px;
   height: 900px;
   overflow: hidden;
-  background: var(--bm-hero-cream);
+  background: transparent;
   isolation: isolate;
 }
 
 .environment {
   position: absolute;
+  z-index: 0;
   inset: 0;
   overflow: hidden;
 }

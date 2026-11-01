@@ -174,24 +174,21 @@ function FlavourCanvas({
 
   return (
     <div className={styles.viewport} ref={viewport.viewportRef}>
+      <AnimatePresence initial={false} mode="sync">
+        <motion.div
+          key={`${active.id}-viewport-background`}
+          className={styles.viewportBackground}
+          aria-hidden="true"
+          style={{ backgroundImage: `url("${asset(device, active.id, "background")}")` }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={flavorLayerTransition}
+        />
+      </AnimatePresence>
       <motion.div className={styles.artwork} style={sceneStyle} aria-hidden="true">
         <div className={styles.stage} style={canvasStyle}>
           <div className={styles.artboard}>
-            <AnimatePresence initial={false} mode="sync">
-              <motion.object
-                key={`${active.id}-background`}
-                className={`${styles.layer} ${styles.background}`}
-                data={asset(device, active.id, "background")}
-                aria-hidden="true"
-                tabIndex={-1}
-                type="image/svg+xml"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={flavorLayerTransition}
-              />
-            </AnimatePresence>
-
             <AnimatePresence initial={false} mode="sync">
               <motion.object
                 key={`${active.id}-shadow`}
