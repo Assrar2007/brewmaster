@@ -13,10 +13,10 @@ type CupFrame = {
   height: number;
   artworkWidth: number;
   artworkHeight: number;
+  spriteX: number;
+  spriteY: number;
   spriteWidth: number;
   spriteHeight: number;
-  maskX: number;
-  maskY: number;
   rotation: number;
 };
 
@@ -46,10 +46,10 @@ const flavors: Flavor[] = [
       height: 365.358,
       artworkWidth: 264.448,
       artworkHeight: 352,
+      spriteX: -77.57,
+      spriteY: -151.17,
       spriteWidth: 1108.224,
       spriteHeight: 623.744,
-      maskX: 85.373,
-      maskY: 191.061,
       rotation: -3,
     },
     mobileCup: {
@@ -59,10 +59,10 @@ const flavors: Flavor[] = [
       height: 242.88,
       artworkWidth: 175.798,
       artworkHeight: 234,
+      spriteX: -51.57,
+      spriteY: -100.49,
       spriteWidth: 736.717,
       spriteHeight: 414.648,
-      maskX: 56.754,
-      maskY: 127.012,
       rotation: -3,
     },
   },
@@ -80,10 +80,10 @@ const flavors: Flavor[] = [
       height: 370.764,
       artworkWidth: 230.656,
       artworkHeight: 352,
+      spriteX: -264.9,
+      spriteY: -103.94,
       spriteWidth: 1004.224,
       spriteHeight: 565.184,
-      maskX: 272.947,
-      maskY: 147.874,
       rotation: -5,
     },
     mobileCup: {
@@ -93,10 +93,10 @@ const flavors: Flavor[] = [
       height: 246.474,
       artworkWidth: 153.334,
       artworkHeight: 234,
+      spriteX: -176.1,
+      spriteY: -69.09,
       spriteWidth: 667.581,
       spriteHeight: 375.719,
-      maskX: 181.447,
-      maskY: 98.303,
       rotation: -5,
     },
   },
@@ -114,10 +114,10 @@ const flavors: Flavor[] = [
       height: 372.359,
       artworkWidth: 248.96,
       artworkHeight: 352,
+      spriteX: -513.28,
+      spriteY: -135.55,
       spriteWidth: 1025.28,
       spriteHeight: 577.024,
-      maskX: 519.125,
-      maskY: 179.771,
       rotation: 5,
     },
     mobileCup: {
@@ -127,10 +127,10 @@ const flavors: Flavor[] = [
       height: 247.534,
       artworkWidth: 165.502,
       artworkHeight: 234,
+      spriteX: -341.21,
+      spriteY: -90.11,
       spriteWidth: 681.578,
       spriteHeight: 383.59,
-      maskX: 345.1,
-      maskY: 119.507,
       rotation: 5,
     },
   },
@@ -148,10 +148,10 @@ const flavors: Flavor[] = [
       height: 364.581,
       artworkWidth: 249.6,
       artworkHeight: 352,
+      spriteX: -793.6,
+      spriteY: -206.14,
       spriteWidth: 1118.848,
       spriteHeight: 629.696,
-      maskX: 803.301,
-      maskY: 209.821,
       rotation: -3,
     },
     mobileCup: {
@@ -161,10 +161,10 @@ const flavors: Flavor[] = [
       height: 242.363,
       artworkWidth: 165.927,
       artworkHeight: 234,
+      spriteX: -527.56,
+      spriteY: -137.04,
       spriteWidth: 743.78,
       spriteHeight: 418.605,
-      maskX: 534.013,
-      maskY: 139.483,
       rotation: -3,
     },
   },
@@ -214,7 +214,7 @@ function CupArtwork({
   const cupImageStyle: CSSProperties = {
     backgroundImage: `url("${getAsset(device, flavor.id, "cup.png")}")`,
     backgroundSize: `${cup.spriteWidth}px ${cup.spriteHeight}px`,
-    backgroundPosition: `${-cup.maskX}px ${-cup.maskY}px`,
+    backgroundPosition: `${cup.spriteX}px ${cup.spriteY}px`,
     maskImage: mask,
     WebkitMaskImage: mask,
     maskSize: "100% 100%",
