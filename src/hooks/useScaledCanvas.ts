@@ -6,7 +6,7 @@ export function useScaledCanvas(
   fit: "contain" | "cover" = "contain",
 ) {
   const viewportRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const [layout, setLayout] = useState({ scale: 1, cover: false });
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
@@ -17,7 +17,11 @@ export function useScaledCanvas(
       if (!width || !height) return;
       const horizontalScale = width / designWidth;
       const verticalScale = height / designHeight;
-      setScale(fit === "cover" ? Math.max(horizontalScale, verticalScale) : Math.min(horizontalScale, verticalScale));
+      const cover = fit === "cover" && horizontalScale >= verticalScale;
+      setLayout({
+        scale: cover ? horizontalScale : Math.min(horizontalScale, verticalScale),
+        cover,
+      });
     };
 
     updateScale();
@@ -29,9 +33,11 @@ export function useScaledCanvas(
   return {
     viewportRef,
     stageStyle: {
-      top: fit === "cover" ? 0 : "50%",
-      transform: fit === "cover" ? `translate(-50%, 0) scale(${scale})` : `translate(-50%, -50%) scale(${scale})`,
-      transformOrigin: fit === "cover" ? "center top" : "center",
+      top: layout.cover ? 0 : "50%",
+      transform: layout.cover
+        ? `translate(-50%, 0) scale(${layout.scale})`
+        : `translate(-50%, -50%) scale(${layout.scale})`,
+      transformOrigin: layout.cover ? "center top" : "center",
     },
   };
 }
