@@ -232,8 +232,8 @@ function CupArtwork({
       <div className={styles.cupAngle} style={{ transform: `rotate(${cup.rotation}deg)` }}>
         <motion.div
           className={styles.cupFloat}
-          animate={reducedMotion ? undefined : { y: [0, -12, 0, 8, 0], rotate: [0, -1.3, 0] }}
-          transition={reducedMotion ? undefined : {
+          animate={reducedMotion ? { y: 0, rotate: 0 } : { y: [0, -12, 0, 8, 0], rotate: [0, -1.3, 0] }}
+          transition={reducedMotion ? { duration: 0 } : {
             y: { duration: 8, times: [0, 0.25, 0.5, 0.75, 1], ease: "easeInOut", repeat: Infinity },
             rotate: { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity },
           }}
@@ -281,8 +281,8 @@ function FlavorScene({
         alt=""
         draggable={false}
         style={{ left: world.x, top: world.y, width: world.width, height: world.height }}
-        animate={reducedMotion ? undefined : { x: [0, -8, 0], y: [0, 5, 0] }}
-        transition={reducedMotion ? undefined : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
+        animate={reducedMotion ? { x: 0, y: 0 } : { x: [0, -8, 0], y: [0, 5, 0] }}
+        transition={reducedMotion ? { duration: 0 } : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
       />
 
       <motion.div
@@ -293,8 +293,8 @@ function FlavorScene({
           width: portal.width,
           height: portal.height,
         }}
-        animate={reducedMotion ? undefined : { opacity: [1, 0.68, 1, 0.78, 1], scaleX: [1, 1.035, 1] }}
-        transition={reducedMotion ? undefined : {
+        animate={reducedMotion ? { opacity: 1, scaleX: 1 } : { opacity: [1, 0.68, 1, 0.78, 1], scaleX: [1, 1.035, 1] }}
+        transition={reducedMotion ? { duration: 0 } : {
           opacity: { duration: 8, times: [0, 0.25, 0.5, 0.75, 1], ease: "easeInOut", repeat: Infinity },
           scaleX: { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity },
         }}
@@ -320,8 +320,8 @@ function FlavorScene({
 
       <motion.div
         className={styles.foregroundIngredients}
-        animate={reducedMotion ? undefined : { x: [0, desktop ? 11 : 4, 0], y: [0, desktop ? -8 : -4, 0] }}
-        transition={reducedMotion ? undefined : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
+        animate={reducedMotion ? { x: 0, y: 0 } : { x: [0, desktop ? 11 : 4, 0], y: [0, desktop ? -8 : -4, 0] }}
+        transition={reducedMotion ? { duration: 0 } : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
       >
         {desktop ? (
           <>
@@ -350,8 +350,8 @@ function FlavorScene({
         alt=""
         draggable={false}
         style={{ width: artboard.width, height: artboard.height }}
-        animate={reducedMotion ? undefined : { opacity: [1, 0.55, 1], y: [0, desktop ? -10 : -5, 0] }}
-        transition={reducedMotion ? undefined : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
+        animate={reducedMotion ? { opacity: 1, y: 0 } : { opacity: [1, 0.55, 1], y: [0, desktop ? -10 : -5, 0] }}
+        transition={reducedMotion ? { duration: 0 } : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
       />
     </motion.div>
   );
@@ -406,8 +406,8 @@ export default function CoffeeMultiverse() {
               src={getAsset(device, activeId, "atmosphere.svg")}
               alt=""
               draggable={false}
-              animate={reducedMotion ? undefined : { opacity: [1, 0.7, 1] }}
-              transition={reducedMotion ? undefined : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
+              animate={reducedMotion ? { opacity: 1 } : { opacity: [1, 0.7, 1] }}
+              transition={reducedMotion ? { duration: 0 } : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
             />
           </motion.div>
         </AnimatePresence>
