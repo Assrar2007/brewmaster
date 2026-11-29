@@ -236,8 +236,8 @@ function CupArtwork({
     height: cup.pixelsHeight,
     maskImage: mask,
     WebkitMaskImage: mask,
-    maskSize: `${cup.width}px ${cup.height}px`,
-    WebkitMaskSize: `${cup.width}px ${cup.height}px`,
+    maskSize: `${cup.artworkWidth}px ${cup.artworkHeight}px`,
+    WebkitMaskSize: `${cup.artworkWidth}px ${cup.artworkHeight}px`,
     maskPosition: `${cup.maskX}px ${cup.maskY}px`,
     WebkitMaskPosition: `${cup.maskX}px ${cup.maskY}px`,
   };
