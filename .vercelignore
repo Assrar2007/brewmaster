@@ -1,0 +1,8 @@
+assets/source-media/brewing/
+node_modules/
+dist/
+artifacts/
+.git/
+.vercel/
+.env*
+!.env.example
