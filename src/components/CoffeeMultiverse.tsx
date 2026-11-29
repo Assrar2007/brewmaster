@@ -363,7 +363,11 @@ export default function CoffeeMultiverse() {
   const reducedMotion = Boolean(useReducedMotion());
   const [activeId, setActiveId] = useState<FlavorId>("classic-espresso");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const viewport = useScaledCanvas(artboardSize[device].width, artboardSize[device].height);
+  const viewport = useScaledCanvas(
+    artboardSize[device].width,
+    artboardSize[device].height,
+    desktop ? "cover" : "contain",
+  );
   const activeFlavor = flavors.find((flavor) => flavor.id === activeId) ?? flavors[0];
   const stageStyle = {
     ...viewport.stageStyle,
