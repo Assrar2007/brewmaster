@@ -395,7 +395,7 @@ export default function CoffeeMultiverse() {
 
   return (
     <section id="the-coffee-multiverse" className={styles.section} aria-label="The Coffee Multiverse">
-      <div className={styles.viewport} ref={viewport.viewportRef}>
+      <div id="multiverse-selector" className={styles.viewport} ref={viewport.viewportRef}>
         <AnimatePresence initial={false} mode="sync">
           <motion.div
             key={`${device}-${activeId}-atmosphere`}
@@ -483,7 +483,7 @@ export default function CoffeeMultiverse() {
             </AnimatePresence>
           )}
 
-          <div id="multiverse-selector" className={styles.selector}>
+          <div className={styles.selector}>
             <div className={styles.selectorHeading}>
               <span>CHOOSE YOUR WORLD</span>
               <span>{String(flavors.indexOf(activeFlavor) + 1).padStart(2, "0")} / 04</span>
