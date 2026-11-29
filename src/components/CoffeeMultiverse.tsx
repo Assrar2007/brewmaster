@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useScaledCanvas } from "../hooks/useScaledCanvas";
 import styles from "./CoffeeMultiverse.module.css";
@@ -13,16 +13,11 @@ type CupFrame = {
   height: number;
   artworkWidth: number;
   artworkHeight: number;
+  spriteWidth: number;
+  spriteHeight: number;
+  maskX: number;
+  maskY: number;
   rotation: number;
-};
-
-type CupPalette = {
-  lid: string;
-  bodyTop: string;
-  bodyBottom: string;
-  sleeve: string;
-  accent: string;
-  lettering: string;
 };
 
 type Flavor = {
@@ -32,9 +27,6 @@ type Flavor = {
   headline: string;
   description: string;
   tastingNotes: string[];
-  cupTitle: [string, string];
-  cupTagline: [string, string];
-  cupPalette: CupPalette;
   desktopCup: CupFrame;
   mobileCup: CupFrame;
 };
@@ -47,16 +39,6 @@ const flavors: Flavor[] = [
     headline: "Where intensity begins.",
     description: "Roasted mountains. Rivers of caramel. An infinite horizon of velvet crema.",
     tastingNotes: ["Dark roast · Roasted almond", "Velvet crema"],
-    cupTitle: ["CLASSIC", "ESPRESSO"],
-    cupTagline: ["BOLD AROMA", "RICH TASTE"],
-    cupPalette: {
-      lid: "#281913",
-      bodyTop: "#b9522a",
-      bodyBottom: "#71301e",
-      sleeve: "#8f3c21",
-      accent: "#e1a15b",
-      lettering: "#f8e7c9",
-    },
     desktopCup: {
       x: 587.78,
       y: 322.16,
@@ -64,6 +46,10 @@ const flavors: Flavor[] = [
       height: 365.358,
       artworkWidth: 264.448,
       artworkHeight: 352,
+      spriteWidth: 1108.224,
+      spriteHeight: 623.744,
+      maskX: 85.373,
+      maskY: 191.061,
       rotation: -3,
     },
     mobileCup: {
@@ -73,6 +59,10 @@ const flavors: Flavor[] = [
       height: 242.88,
       artworkWidth: 175.798,
       artworkHeight: 234,
+      spriteWidth: 736.717,
+      spriteHeight: 414.648,
+      maskX: 56.754,
+      maskY: 127.012,
       rotation: -3,
     },
   },
@@ -83,16 +73,6 @@ const flavors: Flavor[] = [
     headline: "A softer kind of infinity.",
     description: "Vanilla-cloud archipelagos, silk-milk rivers and golden horizons. The gentlest escape.",
     tastingNotes: ["Vanilla bean · Silky milk", "Golden sweetness"],
-    cupTitle: ["VANILLA", "LATTE"],
-    cupTagline: ["SMOOTH", "& CREAMY"],
-    cupPalette: {
-      lid: "#39291d",
-      bodyTop: "#f4d7a2",
-      bodyBottom: "#ce914a",
-      sleeve: "#f8e9cb",
-      accent: "#b97835",
-      lettering: "#62401f",
-    },
     desktopCup: {
       x: 604.67,
       y: 315.9,
@@ -100,6 +80,10 @@ const flavors: Flavor[] = [
       height: 370.764,
       artworkWidth: 230.656,
       artworkHeight: 352,
+      spriteWidth: 1004.224,
+      spriteHeight: 565.184,
+      maskX: 272.947,
+      maskY: 147.874,
       rotation: -5,
     },
     mobileCup: {
@@ -109,6 +93,10 @@ const flavors: Flavor[] = [
       height: 246.474,
       artworkWidth: 153.334,
       artworkHeight: 234,
+      spriteWidth: 667.581,
+      spriteHeight: 375.719,
+      maskX: 181.447,
+      maskY: 98.303,
       rotation: -5,
     },
   },
@@ -119,16 +107,6 @@ const flavors: Flavor[] = [
     headline: "Surrender to the dark.",
     description: "Cocoa monoliths orbit a molten heart. A dark, decadent world with a satin soul.",
     tastingNotes: ["Dark cocoa · Rich espresso", "Satin finish"],
-    cupTitle: ["DARK", "MOCHA"],
-    cupTagline: ["INTENSE", "& CHOCOLATY"],
-    cupPalette: {
-      lid: "#171210",
-      bodyTop: "#49332d",
-      bodyBottom: "#211714",
-      sleeve: "#31221d",
-      accent: "#c27b4c",
-      lettering: "#f1dfc4",
-    },
     desktopCup: {
       x: 564.84,
       y: 336,
@@ -136,6 +114,10 @@ const flavors: Flavor[] = [
       height: 372.359,
       artworkWidth: 248.96,
       artworkHeight: 352,
+      spriteWidth: 1025.28,
+      spriteHeight: 577.024,
+      maskX: 519.125,
+      maskY: 179.771,
       rotation: 5,
     },
     mobileCup: {
@@ -145,6 +127,10 @@ const flavors: Flavor[] = [
       height: 247.534,
       artworkWidth: 165.502,
       artworkHeight: 234,
+      spriteWidth: 681.578,
+      spriteHeight: 383.59,
+      maskX: 345.1,
+      maskY: 119.507,
       rotation: 5,
     },
   },
@@ -155,16 +141,6 @@ const flavors: Flavor[] = [
     headline: "A world, wonderfully wild.",
     description: "Toasted hazelnut moons. Velvet-green groves. A golden caramel river that never ends.",
     tastingNotes: ["Toasted hazelnut · Caramel", "Mellow roast"],
-    cupTitle: ["HAZELNUT", "BLEND"],
-    cupTagline: ["NUTTY", "& SMOOTH"],
-    cupPalette: {
-      lid: "#242018",
-      bodyTop: "#78864c",
-      bodyBottom: "#485b34",
-      sleeve: "#647641",
-      accent: "#d4954d",
-      lettering: "#f7e6c8",
-    },
     desktopCup: {
       x: 595.2,
       y: 322.94,
@@ -172,6 +148,10 @@ const flavors: Flavor[] = [
       height: 364.581,
       artworkWidth: 249.6,
       artworkHeight: 352,
+      spriteWidth: 1118.848,
+      spriteHeight: 629.696,
+      maskX: 803.301,
+      maskY: 209.821,
       rotation: -3,
     },
     mobileCup: {
@@ -181,6 +161,10 @@ const flavors: Flavor[] = [
       height: 242.363,
       artworkWidth: 165.927,
       artworkHeight: 234,
+      spriteWidth: 743.78,
+      spriteHeight: 418.605,
+      maskX: 534.013,
+      maskY: 139.483,
       rotation: -3,
     },
   },
@@ -192,6 +176,7 @@ const artboardSize: Record<Device, { width: number; height: number }> = {
 };
 
 function getAsset(device: Device, flavorId: FlavorId, name: string) {
+  if (name === "cup.png") return "/figma/flavour-world/images/original-cup-pixels-7e1505cb3b18.png";
   return `/figma/coffee-multiverse/${device}/${flavorId}/${name}`;
 }
 
@@ -224,11 +209,19 @@ function CupArtwork({
   flavor: Flavor;
   reducedMotion: boolean;
 }) {
-  const id = useId().replace(/:/g, "");
   const cup = device === "desktop" ? flavor.desktopCup : flavor.mobileCup;
-  const bodyGradient = `cup-body-${id}`;
-  const bodyClip = `cup-clip-${id}`;
-  const bodyPath = "M38 91 Q140 103 242 91 L219 335 Q140 361 61 335 Z";
+  const mask = `url("${getAsset(device, flavor.id, "cup-mask.svg")}")`;
+  const cupImageStyle: CSSProperties = {
+    backgroundImage: `url("${getAsset(device, flavor.id, "cup.png")}")`,
+    backgroundSize: `${cup.spriteWidth}px ${cup.spriteHeight}px`,
+    backgroundPosition: `${-cup.maskX}px ${-cup.maskY}px`,
+    maskImage: mask,
+    WebkitMaskImage: mask,
+    maskSize: "100% 100%",
+    WebkitMaskSize: "100% 100%",
+    maskRepeat: "no-repeat",
+    WebkitMaskRepeat: "no-repeat",
+  };
 
   return (
     <div
@@ -246,80 +239,7 @@ function CupArtwork({
           }}
         >
           <div className={styles.cupArtwork} style={{ width: cup.artworkWidth, height: cup.artworkHeight }}>
-            <svg className={styles.cupIllustration} viewBox="0 0 280 380" aria-hidden="true">
-              <defs>
-                <linearGradient id={bodyGradient} x1="30" y1="80" x2="235" y2="350" gradientUnits="userSpaceOnUse">
-                  <stop stopColor={flavor.cupPalette.bodyTop} />
-                  <stop offset="1" stopColor={flavor.cupPalette.bodyBottom} />
-                </linearGradient>
-                <clipPath id={bodyClip}>
-                  <path d={bodyPath} />
-                </clipPath>
-              </defs>
-              <ellipse cx="140" cy="350" rx="76" ry="12" fill="#050403" opacity=".32" />
-              <path d={bodyPath} fill={`url(#${bodyGradient})`} />
-              <path d="M49 105 Q140 115 231 105 L225 128 Q140 140 55 128 Z" fill={flavor.cupPalette.accent} opacity=".48" />
-              <g clipPath={`url(#${bodyClip})`}>
-                <path d="M51 153 Q140 166 229 153 L218 253 Q140 268 62 253 Z" fill={flavor.cupPalette.sleeve} />
-                <path d="M56 157 Q140 170 224 157" fill="none" stroke={flavor.cupPalette.accent} strokeWidth="2" opacity=".8" />
-                <path d="M63 249 Q140 263 217 249" fill="none" stroke={flavor.cupPalette.accent} strokeWidth="2" opacity=".65" />
-                <path d="M72 141 L83 320" stroke="#fff4dd" strokeWidth="5" opacity=".1" />
-                <g fill={flavor.cupPalette.accent} opacity=".88">
-                  {flavor.id === "classic-espresso" && (
-                    <>
-                      <ellipse cx="114" cy="294" rx="11" ry="16" transform="rotate(-32 114 294)" />
-                      <ellipse cx="165" cy="306" rx="10" ry="15" transform="rotate(28 165 306)" />
-                      <path d="M109 284 Q114 295 118 305 M161 296 Q166 306 168 317" fill="none" stroke={flavor.cupPalette.bodyBottom} strokeWidth="2" />
-                    </>
-                  )}
-                  {flavor.id === "vanilla-latte" && (
-                    <>
-                      <ellipse cx="140" cy="286" rx="7" ry="15" />
-                      <ellipse cx="140" cy="286" rx="7" ry="15" transform="rotate(72 140 286)" />
-                      <ellipse cx="140" cy="286" rx="7" ry="15" transform="rotate(144 140 286)" />
-                      <ellipse cx="140" cy="286" rx="7" ry="15" transform="rotate(216 140 286)" />
-                      <ellipse cx="140" cy="286" rx="7" ry="15" transform="rotate(288 140 286)" />
-                      <circle cx="140" cy="286" r="5" fill={flavor.cupPalette.lettering} />
-                      <path d="M170 294 Q189 282 203 286 M168 299 Q187 291 198 296" fill="none" stroke={flavor.cupPalette.lettering} strokeWidth="2" />
-                    </>
-                  )}
-                  {flavor.id === "dark-mocha" && (
-                    <>
-                      <rect x="107" y="280" width="27" height="24" rx="3" />
-                      <rect x="138" y="292" width="30" height="25" rx="3" />
-                      <path d="M120 281 V304 M107 292 H134 M153 293 V317 M138 305 H168" fill="none" stroke={flavor.cupPalette.bodyBottom} strokeWidth="2" />
-                    </>
-                  )}
-                  {flavor.id === "hazelnut-blend" && (
-                    <>
-                      <ellipse cx="116" cy="295" rx="12" ry="17" transform="rotate(-26 116 295)" />
-                      <ellipse cx="165" cy="303" rx="12" ry="17" transform="rotate(26 165 303)" />
-                      <path d="M116 281 Q125 295 116 309 M165 289 Q156 303 165 317" fill="none" stroke={flavor.cupPalette.bodyBottom} strokeWidth="2" />
-                      <path d="M134 304 Q139 287 154 281 Q152 296 134 304Z" />
-                      <path d="M135 304 Q122 290 113 291 Q119 304 135 304Z" />
-                    </>
-                  )}
-                </g>
-              </g>
-              <path d="M38 91 Q140 103 242 91 L239 107 Q140 121 41 107 Z" fill={flavor.cupPalette.lid} />
-              <ellipse cx="140" cy="82" rx="104" ry="25" fill={flavor.cupPalette.lid} />
-              <ellipse cx="140" cy="76" rx="83" ry="15" fill="#fff4dd" opacity=".12" />
-              <path d="M61 94 Q140 108 219 94" fill="none" stroke="#fff4dd" strokeWidth="3" opacity=".18" />
-              <rect x="127" y="67" width="26" height="5" rx="2.5" fill="#080605" opacity=".7" />
-              <g fill={flavor.cupPalette.lettering} textAnchor="middle">
-                <path d="M133 174 C126 165 128 155 136 151 C144 155 146 165 139 174 C147 166 154 170 153 177 C147 184 140 182 136 177 C132 182 125 184 119 177 C118 170 125 166 133 174Z" />
-                <path d="M135 154 Q138 164 136 177" fill="none" stroke={flavor.cupPalette.sleeve} strokeWidth="1.5" />
-                <text className={styles.cupBrand} x="140" y="201">BrewMaster</text>
-                <text className={styles.cupDescriptor} x="140" y="217">CRAFTED FOR</text>
-                <text className={styles.cupDescriptor} x="140" y="228">BETTER DAYS</text>
-                <text className={styles.cupLabel} x="140" y="250">{flavor.cupTitle[0]}</text>
-                <text className={styles.cupLabel} x="140" y="266">{flavor.cupTitle[1]}</text>
-                <text className={styles.cupDescriptor} x="140" y="279">{flavor.cupTagline[0]}</text>
-                <text className={styles.cupDescriptor} x="140" y="289">{flavor.cupTagline[1]}</text>
-              </g>
-              <path d="M61 335 Q140 359 219 335 L214 345 Q140 371 66 345 Z" fill={flavor.cupPalette.bodyBottom} />
-              <path d="M67 341 Q140 361 213 341" fill="none" stroke={flavor.cupPalette.accent} strokeWidth="2" opacity=".75" />
-            </svg>
+            <div className={styles.cupImage} style={cupImageStyle} />
           </div>
         </motion.div>
       </div>
