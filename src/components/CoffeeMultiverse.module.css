@@ -1,0 +1,614 @@
+.section {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  background: #0b0806;
+  color: #f7ebd8;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b0806;
+}
+
+.atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.atmosphere img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  transform-origin: center;
+}
+
+.sceneLayers {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.worlds {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  max-width: none;
+  object-fit: cover;
+}
+
+.portalGlow {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.portalGlow img {
+  display: block;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+}
+
+.portalGlowImage {
+  position: absolute;
+}
+
+.sceneFalloff {
+  position: absolute;
+  z-index: 3;
+  top: 565px;
+  left: 0;
+  width: 1440px;
+  height: 176px;
+  background: linear-gradient(180deg, rgba(11, 8, 6, 0) 0%, rgba(11, 8, 6, 0.5) 60%, #0b0806 100%);
+}
+
+.editorialScrim,
+.profileScrim {
+  position: absolute;
+  z-index: 4;
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.editorialScrim {
+  top: 550px;
+  left: -25px;
+  width: 435px;
+  height: 230px;
+  background: linear-gradient(90deg, #0b0806 0%, rgba(11, 8, 6, 0.87) 55%, rgba(11, 8, 6, 0) 100%);
+}
+
+.profileScrim {
+  top: 602px;
+  left: 1090px;
+  width: 375px;
+  height: 180px;
+  background: linear-gradient(270deg, #0b0806 0%, rgba(11, 8, 6, 0.69) 55%, rgba(11, 8, 6, 0) 100%);
+}
+
+.cupBounds {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  overflow: visible;
+  place-items: center;
+}
+
+.cupAngle {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  place-items: center;
+}
+
+.cupFloat {
+  position: relative;
+  overflow: visible;
+}
+
+.cupArtwork {
+  position: relative;
+  overflow: visible;
+}
+
+.cupPixels {
+  position: absolute;
+  max-width: none;
+  overflow: visible;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-mode: alpha;
+  pointer-events: none;
+}
+
+.cupPixels img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.foregroundIngredients {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floatingIngredient {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.floatingIngredient img {
+  display: block;
+  max-width: none;
+  object-fit: cover;
+}
+
+.firstDesktopIngredient {
+  top: 497.69px;
+  left: 184px;
+  width: 94.847px;
+  height: 94.847px;
+}
+
+.firstDesktopIngredient img {
+  width: 74px;
+  height: 74px;
+  transform: rotate(-20deg);
+}
+
+.secondDesktopIngredient {
+  top: 354px;
+  left: 1200.59px;
+  width: 70.326px;
+  height: 70.326px;
+}
+
+.secondDesktopIngredient img {
+  width: 52px;
+  height: 52px;
+  transform: rotate(28deg);
+}
+
+.firstMobileIngredient {
+  top: 445.95px;
+  left: 16px;
+  width: 56.395px;
+  height: 56.395px;
+}
+
+.firstMobileIngredient img {
+  width: 44px;
+  height: 44px;
+  transform: rotate(-20deg);
+}
+
+.secondMobileIngredient {
+  top: 334px;
+  left: 312.57px;
+  width: 47.335px;
+  height: 47.335px;
+}
+
+.secondMobileIngredient img {
+  width: 35px;
+  height: 35px;
+  transform: rotate(28deg);
+}
+
+.particles {
+  position: absolute;
+  z-index: 7;
+  top: 0;
+  left: 0;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+.identity,
+.introduction,
+.worldIdentity,
+.exploreButton,
+.tastingNotes,
+.selector {
+  position: absolute;
+  z-index: 10;
+}
+
+.identity {
+  top: 34px;
+  left: 64px;
+  display: flex;
+  width: 1312px;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.brand {
+  color: #f7ebd8;
+  font-family: var(--bm-serif);
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sectionName {
+  color: #d5a368;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.introduction {
+  top: 98px;
+  left: 270px;
+  display: flex;
+  width: 900px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.introEyebrow {
+  margin: 0;
+  color: #d5a368;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.introduction h1 {
+  margin: 0;
+  color: #f7ebd8;
+  font-family: var(--bm-serif);
+  font-size: 92px;
+  font-weight: 400;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.introDescription {
+  width: 516px;
+  margin: 0;
+  color: #c3af98;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.worldIdentity {
+  top: 598px;
+  left: 64px;
+  display: flex;
+  width: 340px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.worldEyebrow,
+.worldIdentity h2,
+.worldDescription,
+.tastingNotes p {
+  margin: 0;
+}
+
+.worldEyebrow {
+  color: #d5a368;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.worldIdentity h2 {
+  color: #f7ebd8;
+  font-family: var(--bm-serif);
+  font-size: 29px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.worldDescription {
+  width: 304px;
+  color: #c3af98;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.exploreButton {
+  top: 711px;
+  left: 64px;
+  display: flex;
+  width: 216px;
+  height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: #f7ebd8;
+  color: #362014;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.exploreButton:hover {
+  background: #fff3df;
+}
+
+.exploreButton:focus-visible,
+.flavorChoices button:focus-visible {
+  outline: 2px solid #d5a368;
+  outline-offset: 4px;
+}
+
+.exploreButton img {
+  width: 16px;
+  height: 16px;
+}
+
+.tastingNotes {
+  top: 653px;
+  left: 1142px;
+  display: flex;
+  width: 234px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  color: #c3af98;
+  text-align: right;
+}
+
+.tastingLabel {
+  color: #d5a368;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.tastingNotes > div {
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.tastingName {
+  color: #f7ebd8;
+  font-family: var(--bm-serif);
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.selector {
+  top: 788px;
+  left: 64px;
+  display: flex;
+  width: 1312px;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.selectorHeading,
+.tabLabel {
+  display: flex;
+  align-items: center;
+}
+
+.selectorHeading {
+  justify-content: space-between;
+  color: #c3af98;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.selectorHeading > span:last-child {
+  color: #d5a368;
+  font-size: 9px;
+}
+
+.flavorChoices {
+  display: flex;
+  gap: 28px;
+}
+
+.flavorChoices button {
+  display: flex;
+  min-width: 0;
+  height: 62px;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c3af98;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabRule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  flex: 0 0 1px;
+  background: rgba(234, 203, 165, 0.2);
+}
+
+.flavorChoices button[aria-selected="true"] .tabRule {
+  height: 2px;
+  flex-basis: 2px;
+  background: #d5a368;
+}
+
+.tabLabel {
+  gap: 13px;
+  white-space: nowrap;
+}
+
+.tabNumber {
+  color: #d5a368;
+  font-size: 9px;
+}
+
+.tabName {
+  color: inherit;
+  font-family: var(--bm-serif);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.flavorChoices button[aria-selected="true"] .tabName {
+  color: #f7ebd8;
+  font-weight: 600;
+}
+
+.selectedMarker {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+}
+
+.screenReaderCopy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 767px) {
+  .section {
+    min-height: 680px;
+  }
+
+  .identity {
+    top: 22px;
+    left: 24px;
+    width: 342px;
+  }
+
+  .brand {
+    font-size: 25px;
+  }
+
+  .sectionName {
+    font-size: 8px;
+  }
+
+  .introduction {
+    top: 83px;
+    left: 24px;
+    width: 342px;
+    gap: 12px;
+  }
+
+  .introEyebrow {
+    font-size: 8px;
+  }
+
+  .introduction h1 {
+    display: flex;
+    flex-direction: column;
+    font-size: 55px;
+    line-height: 0.9;
+    white-space: normal;
+  }
+
+  .introDescription {
+    width: 326px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .worldIdentity {
+    top: 584px;
+    left: 24px;
+    width: 342px;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .worldEyebrow {
+    font-size: 8px;
+  }
+
+  .worldIdentity h2 {
+    font-size: 25px;
+    line-height: 1.15;
+  }
+
+  .exploreButton {
+    top: 641px;
+    left: 91px;
+    width: 208px;
+    padding: 0 22px;
+  }
+
+  .selector {
+    top: 709px;
+    left: 24px;
+    width: 342px;
+    gap: 12px;
+  }
+
+  .flavorChoices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 18px;
+  }
+
+  .flavorChoices button {
+    height: 43px;
+    gap: 9px;
+  }
+
+  .tabLabel {
+    gap: 7px;
+  }
+
+  .tabName {
+    font-family: var(--bm-sans);
+    font-size: 12px;
+    line-height: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exploreButton {
+    transition: none;
+  }
+}

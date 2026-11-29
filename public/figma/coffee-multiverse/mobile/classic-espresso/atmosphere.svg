@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Atmosphere">
+<rect id="Espresso space" width="390" height="844" fill="#0B0806"/>
+<g id="Nebula glow" filter="url(#filter0_f_0_76)">
+<ellipse cx="195" cy="464.2" rx="136.5" ry="253.2" fill="url(#paint0_radial_0_76)"/>
+</g>
+<mask id="stroke0_0_76" fill="white">
+<path d="M349.437 404.211C360.79 484.99 310.339 558.858 236.752 569.199C163.166 579.541 94.3086 522.441 82.9559 441.663C71.6032 360.884 122.054 287.016 195.641 276.674C269.227 266.332 338.084 323.433 349.437 404.211Z"/>
+</mask>
+<path id="Distant orbit" opacity="0.22" d="M349.437 404.211C360.79 484.99 310.339 558.858 236.752 569.199C163.166 579.541 94.3086 522.441 82.9559 441.663C71.6032 360.884 122.054 287.016 195.641 276.674C269.227 266.332 338.084 323.433 349.437 404.211Z" stroke="#8A481D" mask="url(#stroke0_0_76)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_76" x="18.5" y="171" width="353" height="586.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="20" result="effect1_foregroundBlur_0_76"/>
+</filter>
+<radialGradient id="paint0_radial_0_76" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(195 464.2) scale(136.5 253.2)">
+<stop stop-color="#8A481D" stop-opacity="0.564706"/>
+<stop offset="0.55" stop-color="#8A481D" stop-opacity="0.25098"/>
+<stop offset="1" stop-color="#8A481D" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

@@ -297,7 +297,7 @@ export default function BrewingExperience() {
           aria-hidden={progressPercent < 92}
         >
           <span>THE JOURNEY CONTINUES</span>
-          <span className={styles.nextTitle}>The Coffee Multiverse <i aria-hidden="true">↗</i></span>
+          <a className={styles.nextTitle} href="#the-coffee-multiverse">The Coffee Multiverse <i aria-hidden="true">↗</i></a>
         </motion.div>
       </div>
       <span className={styles.srOnly} id="brewing-flavour-copy">

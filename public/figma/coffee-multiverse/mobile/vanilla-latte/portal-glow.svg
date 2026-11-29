@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="304" height="128" viewBox="0 0 304 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Portal glow">
+<g id="Light bloom" opacity="0.65" filter="url(#filter0_f_0_15)">
+<mask id="stroke0_0_15" fill="white">
+<path d="M280 64C280 86.0914 222.692 104 152 104C81.3076 104 24 86.0914 24 64C24 41.9086 81.3076 24 152 24C222.692 24 280 41.9086 280 64Z"/>
+</mask>
+<ellipse cx="152" cy="64" rx="128" ry="40" stroke-width="16" stroke="#BC9C68" mask="url(#stroke0_0_15)"/>
+</g>
+<mask id="stroke1_0_15" fill="white">
+<path d="M270 64C270 80.5685 217.17 94 152 94C86.8304 94 34 80.5685 34 64C34 47.4315 86.8304 34 152 34C217.17 34 270 47.4315 270 64Z"/>
+</mask>
+<ellipse id="Luminous orbit" opacity="0.65" cx="152" cy="64" rx="118" ry="30" stroke-width="2" stroke="#D5A368" mask="url(#stroke1_0_15)"/>
+<mask id="stroke2_0_15" fill="white">
+<path d="M258 64C258 77.2548 210.542 88 152 88C93.4578 88 46 77.2548 46 64C46 50.7452 93.4578 40 152 40C210.542 40 258 50.7452 258 64Z"/>
+</mask>
+<ellipse id="Inner orbit" opacity="0.3" cx="152" cy="64" rx="106" ry="24" stroke="#F7EBD8" mask="url(#stroke2_0_15)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_15" x="0" y="0" width="304" height="128" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="12" result="effect1_foregroundBlur_0_15"/>
+</filter>
+</defs>
+</svg>

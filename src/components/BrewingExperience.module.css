@@ -283,10 +283,12 @@
 }
 
 .nextTitle {
+  display: inline-block;
   color: #fff6e8;
   font-family: var(--bm-serif);
   font-size: clamp(25px, 2.2vw, 34px);
   line-height: 1;
+  text-decoration: none;
 }
 
 .nextTitle i {
