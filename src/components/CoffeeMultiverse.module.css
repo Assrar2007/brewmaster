@@ -133,22 +133,33 @@
   overflow: visible;
 }
 
-.cupPixels {
-  position: absolute;
-  max-width: none;
-  overflow: visible;
-  mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
-  mask-mode: alpha;
-  pointer-events: none;
-}
-
-.cupPixels img {
+.cupIllustration {
   display: block;
   width: 100%;
   height: 100%;
-  max-width: none;
-  object-fit: cover;
+  overflow: visible;
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.32));
+}
+
+.cupBrand {
+  font-family: var(--bm-serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.cupDescriptor {
+  font-family: var(--bm-sans);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+}
+
+.cupLabel {
+  font-family: var(--bm-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
 }
 
 .foregroundIngredients {
