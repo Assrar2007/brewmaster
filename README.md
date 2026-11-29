@@ -16,6 +16,16 @@ npm run typecheck
 npm run build
 ```
 
+## Deploy to Netlify
+
+This is a static Vite site. `netlify.toml` sets the build command to `npm run build`, publishes `dist`, and selects Node 22.12.0. No environment variables or server-side functions are currently required.
+
+To deploy, create or import a Netlify site connected to this repository and use the repository root as the base directory. The app uses root-relative assets and URL fragments for section navigation, so it should be served at the domain root; no SPA rewrite rule is needed. This repository has no deployment remote or public domain configured, so connect the intended repository and choose the production branch in Netlify before deploying.
+
+The current production output is approximately 131 MiB, including 1,200 brewing frames (about 92 MiB). Confirm the site's storage and bandwidth allowances before deployment; the original supplied frames are retained and loaded by the existing renderer.
+
+After a public domain is selected, update the Open Graph and Twitter image URLs in `index.html` to absolute URLs for that domain so social preview crawlers can fetch them. Do not configure DNS until the domain and change are approved.
+
 ## Structure
 
 - `src/components/DesktopHero.tsx` and its CSS Module render the 1440 × 900 desktop artboard, four independently masked cups, shadows, and Figma entrance motion.
