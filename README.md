@@ -31,7 +31,7 @@ After a public domain is selected, update the Open Graph and Twitter image URLs 
 - `src/components/DesktopHero.tsx` and its CSS Module render the 1440 × 900 desktop artboard, four independently masked cups, shadows, and Figma entrance motion.
 - `src/components/MobileHero.tsx` and its CSS Module render the 390 × 844 mobile artboard using its dedicated original composite artwork.
 - `src/components/FlavourWorld.tsx` renders the four flavour-specific worlds from their original Figma SVG layers.
-- `src/components/BrewingExperience.tsx` renders the four original 300-frame brewing sequences.
+- `src/components/BrewingExperience.tsx` renders the four original 300-frame brewing sequences. Frame selection remains tied to scroll progress in reduced-motion mode; decorative crossfades are disabled there.
 - `src/components/CoffeeMultiverse.tsx` renders Section 4 with responsive world artwork, flavour descriptions, manual keyboard/touch selection, and the original flavour-specific cup artwork.
 - `public/figma/coffee-multiverse/` contains the downloaded Section 4 world, cup masks, atmosphere, portal, ingredient, particle, and control assets. The cups use the supplied masks and original artwork rather than hand-drawn replacements.
 - `src/animations.ts` holds the timing and keyframes recorded from Figma; reduced-motion mode settles the artwork and copy without moving the layout.

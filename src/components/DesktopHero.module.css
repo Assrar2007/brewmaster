@@ -193,6 +193,20 @@
   cursor: pointer;
 }
 
+.brand:focus-visible,
+.menu a:focus-visible,
+.iconButton:focus-visible,
+.primaryAction:focus-visible {
+  outline: 2px solid var(--bm-espresso);
+  outline-offset: 4px;
+}
+
+.orderButton:focus-visible,
+.secondaryAction:focus-visible {
+  outline: 2px solid var(--bm-ivory);
+  outline-offset: 4px;
+}
+
 .navIcon {
   width: 19px;
   height: 19px;

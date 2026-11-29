@@ -7,7 +7,7 @@ import styles from "./App.module.css";
 
 export default function App() {
   return (
-    <main className={styles.page}>
+    <main id="home" className={styles.page}>
       <DesktopHero />
       <MobileHero />
       <FlavourWorld />

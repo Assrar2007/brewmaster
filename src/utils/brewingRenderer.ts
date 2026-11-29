@@ -15,7 +15,7 @@ type Manifest = { flavors: Record<FlavorId, BrewingSequence> };
 type CachedFrame = { image: HTMLImageElement; flavor: FlavorId; frame: number };
 
 export type BrewingRenderer = {
-  update: (flavor: FlavorId, progress: number, reducedMotion: boolean) => void;
+  update: (flavor: FlavorId, progress: number) => void;
   dispose: () => void;
 };
 
@@ -37,10 +37,9 @@ export function createBrewingRenderer(
   const failed = new Set<string>();
   const queued = new Map<string, { flavor: FlavorId; frame: number; priority: number }>();
   const inFlight = new Map<string, HTMLImageElement>();
-  let current: { flavor: FlavorId; progress: number; reducedMotion: boolean } = {
+  let current: { flavor: FlavorId; progress: number } = {
     flavor: "classic-espresso",
     progress: 0,
-    reducedMotion: false,
   };
   let loadCount = 0;
   let rafId = 0;
@@ -97,10 +96,9 @@ export function createBrewingRenderer(
           loadCount -= 1;
           touch(key, { image, flavor: task.flavor, frame: task.frame });
           evictOldFrames();
-          const target = current.reducedMotion
-            ? manifest.flavors[current.flavor].lastFrame
-            : manifest.flavors[current.flavor].firstFrame +
-              Math.round(current.progress * (manifest.flavors[current.flavor].frameCount - 1));
+          const target =
+            manifest.flavors[current.flavor].firstFrame +
+            Math.round(current.progress * (manifest.flavors[current.flavor].frameCount - 1));
           reportLoading(!cache.has(keyFor(current.flavor, target)));
           scheduleDraw();
           pumpQueue();
@@ -158,9 +156,7 @@ export function createBrewingRenderer(
     if (isDisposed || !context || !width || !height) return;
 
     const sequence = manifest.flavors[current.flavor];
-    const targetFrame = current.reducedMotion
-      ? sequence.lastFrame
-      : sequence.firstFrame + Math.round(current.progress * (sequence.frameCount - 1));
+    const targetFrame = sequence.firstFrame + Math.round(current.progress * (sequence.frameCount - 1));
     const targetKey = keyFor(current.flavor, targetFrame);
     let record = cache.get(targetKey);
 
@@ -201,13 +197,11 @@ export function createBrewingRenderer(
   resize();
 
   return {
-    update(flavor, progress, reducedMotion) {
+    update(flavor, progress) {
       const sequence = manifest.flavors[flavor];
       if (!sequence || isDisposed) return;
       const normalizedProgress = Math.max(0, Math.min(progress, 1));
-      const targetFrame = reducedMotion
-        ? sequence.lastFrame
-        : sequence.firstFrame + Math.round(normalizedProgress * (sequence.frameCount - 1));
+      const targetFrame = sequence.firstFrame + Math.round(normalizedProgress * (sequence.frameCount - 1));
 
       if (previousTarget?.flavor === flavor && targetFrame !== previousTarget.frame) {
         drawDirection = targetFrame > previousTarget.frame ? 1 : -1;
@@ -215,7 +209,7 @@ export function createBrewingRenderer(
         drawDirection = 1;
       }
       previousTarget = { flavor, frame: targetFrame };
-      current = { flavor, progress: normalizedProgress, reducedMotion };
+      current = { flavor, progress: normalizedProgress };
 
       requestFrame(flavor, targetFrame, 0);
       for (let distance = 1; distance <= 10; distance += 1) {

@@ -142,7 +142,7 @@ export default function BrewingExperience() {
       if (failed) setFrameError(true);
     });
     rendererRef.current = renderer;
-    renderer.update(flavorRef.current, progressRef.current, reducedMotion);
+    renderer.update(flavorRef.current, progressRef.current);
     return () => {
       renderer.dispose();
       if (rendererRef.current === renderer) rendererRef.current = null;
@@ -151,13 +151,13 @@ export default function BrewingExperience() {
 
   useEffect(() => {
     flavorRef.current = activeId;
-    rendererRef.current?.update(activeId, progressRef.current, reducedMotion);
+    rendererRef.current?.update(activeId, progressRef.current);
   }, [activeId, reducedMotion]);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     const progress = Math.max(0, Math.min(value, 1));
     progressRef.current = progress;
-    rendererRef.current?.update(flavorRef.current, progress, reducedMotion);
+    rendererRef.current?.update(flavorRef.current, progress);
     const nextPercent = Math.round(progress * 100);
     setProgressPercent((previous) => (previous === nextPercent ? previous : nextPercent));
   });
@@ -168,14 +168,14 @@ export default function BrewingExperience() {
     progressRef.current = 0;
     setProgressPercent(0);
     setActiveId(id);
-    rendererRef.current?.update(id, 0, reducedMotion);
+    rendererRef.current?.update(id, 0);
     const section = sectionRef.current;
     if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
     if (focus) {
       const index = flavorCopy.findIndex((flavor) => flavor.id === id);
       tabRefs.current[index]?.focus({ preventScroll: true });
     }
-  }, [reducedMotion]);
+  }, []);
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null;
@@ -200,14 +200,14 @@ export default function BrewingExperience() {
         <motion.canvas
           ref={canvasRef}
           className={styles.canvas}
-          style={{ opacity: reducedMotion ? 0 : 1 - endingBlend }}
+          style={{ opacity: 1 - endingBlend }}
           role="img"
           aria-label={`${activeFlavor.name} brewing sequence, frame ${Math.round((progressPercent / 100) * ((manifest?.flavors[activeId]?.frameCount ?? 1) - 1)) + 1} of ${manifest?.flavors[activeId]?.frameCount ?? "loading"}`}
         />
         <motion.div
           className={styles.finalScene}
           style={{
-            opacity: reducedMotion ? 1 : endingBlend,
+            opacity: endingBlend,
             backgroundImage: `url("/figma/flavour-world/layers/${activeId}/${mobile ? "mobile" : "desktop"}-background.svg")`,
           }}
           aria-hidden="true"
@@ -293,11 +293,17 @@ export default function BrewingExperience() {
         <motion.div
           className={styles.nextSection}
           animate={{ opacity: progressPercent >= 92 ? 1 : 0, y: progressPercent >= 92 ? 0 : 8 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
+          transition={{ duration: reducedMotion ? 0 : 0.35, ease: "easeOut" }}
           aria-hidden={progressPercent < 92}
         >
           <span>THE JOURNEY CONTINUES</span>
-          <a className={styles.nextTitle} href="#the-coffee-multiverse">The Coffee Multiverse <i aria-hidden="true">↗</i></a>
+          <a
+            className={styles.nextTitle}
+            href="#the-coffee-multiverse"
+            tabIndex={progressPercent >= 92 ? 0 : -1}
+          >
+            The Coffee Multiverse <i aria-hidden="true">↗</i>
+          </a>
         </motion.div>
       </div>
       <span className={styles.srOnly} id="brewing-flavour-copy">
