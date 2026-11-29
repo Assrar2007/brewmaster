@@ -256,15 +256,6 @@ function FlavorScene({
   flavor: Flavor;
   reducedMotion: boolean;
 }) {
-  const desktop = device === "desktop";
-  const world = desktop
-    ? { x: 80, y: 285, width: 1280, height: 455 }
-    : { x: -175, y: 280, width: 740, height: 330 };
-  const portal = desktop
-    ? { x: 471, y: 595, width: 500, height: 116, inset: "-29.31% -6.8%" }
-    : { x: 77, y: 489, width: 236, height: 60, inset: "-56.67% -14.41%" };
-  const artboard = artboardSize[device];
-
   return (
     <motion.div
       key={`${device}-${flavor.id}-scene`}
@@ -275,84 +266,7 @@ function FlavorScene({
       transition={{ duration: reducedMotion ? 0 : 0.45, ease: "easeOut" }}
       aria-hidden="true"
     >
-      <motion.img
-        className={styles.worlds}
-        src={getAsset(device, flavor.id, "worlds.png")}
-        alt=""
-        draggable={false}
-        style={{ left: world.x, top: world.y, width: world.width, height: world.height }}
-        animate={reducedMotion ? undefined : { x: [0, -8, 0], y: [0, 5, 0] }}
-        transition={reducedMotion ? undefined : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
-      />
-
-      <motion.div
-        className={styles.portalGlow}
-        style={{
-          left: portal.x,
-          top: portal.y,
-          width: portal.width,
-          height: portal.height,
-        }}
-        animate={reducedMotion ? undefined : { opacity: [1, 0.68, 1, 0.78, 1], scaleX: [1, 1.035, 1] }}
-        transition={reducedMotion ? undefined : {
-          opacity: { duration: 8, times: [0, 0.25, 0.5, 0.75, 1], ease: "easeInOut", repeat: Infinity },
-          scaleX: { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity },
-        }}
-      >
-        <div className={styles.portalGlowImage} style={{ inset: portal.inset }}>
-          <img
-            src={getAsset(device, flavor.id, "portal-glow.svg")}
-            alt=""
-            draggable={false}
-          />
-        </div>
-      </motion.div>
-
-      <div className={styles.sceneFalloff} />
-      {desktop && (
-        <>
-          <div className={styles.editorialScrim} />
-          <div className={styles.profileScrim} />
-        </>
-      )}
-
       <CupArtwork device={device} flavor={flavor} reducedMotion={reducedMotion} />
-
-      <motion.div
-        className={styles.foregroundIngredients}
-        animate={reducedMotion ? undefined : { x: [0, desktop ? 11 : 4, 0], y: [0, desktop ? -8 : -4, 0] }}
-        transition={reducedMotion ? undefined : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
-      >
-        {desktop ? (
-          <>
-            <span className={`${styles.floatingIngredient} ${styles.firstDesktopIngredient}`}>
-              <img src={getAsset(device, flavor.id, "floating-ingredient.png")} alt="" draggable={false} />
-            </span>
-            <span className={`${styles.floatingIngredient} ${styles.secondDesktopIngredient}`}>
-              <img src={getAsset(device, flavor.id, "floating-ingredient.png")} alt="" draggable={false} />
-            </span>
-          </>
-        ) : (
-          <>
-            <span className={`${styles.floatingIngredient} ${styles.firstMobileIngredient}`}>
-              <img src={getAsset(device, flavor.id, "floating-ingredient.png")} alt="" draggable={false} />
-            </span>
-            <span className={`${styles.floatingIngredient} ${styles.secondMobileIngredient}`}>
-              <img src={getAsset(device, flavor.id, "floating-ingredient.png")} alt="" draggable={false} />
-            </span>
-          </>
-        )}
-      </motion.div>
-
-      <motion.img
-        className={styles.particles}
-        src={getAsset(device, flavor.id, "particles.svg")}
-        alt=""
-        draggable={false}
-        style={{ width: artboard.width, height: artboard.height }}
-        animate={reducedMotion ? undefined : { opacity: [1, 0.55, 1], y: [0, desktop ? -10 : -5, 0] }}
-        transition={reducedMotion ? undefined : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
-      />
     </motion.div>
   );
 }
@@ -392,26 +306,6 @@ export default function CoffeeMultiverse() {
   return (
     <section id="the-coffee-multiverse" className={styles.section} aria-label="The Coffee Multiverse">
       <div className={styles.viewport} ref={viewport.viewportRef}>
-        <AnimatePresence initial={false} mode="sync">
-          <motion.div
-            key={`${device}-${activeId}-atmosphere`}
-            className={styles.atmosphere}
-            initial={reducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={fadeTransition}
-            aria-hidden="true"
-          >
-            <motion.img
-              src={getAsset(device, activeId, "atmosphere.svg")}
-              alt=""
-              draggable={false}
-              animate={reducedMotion ? undefined : { opacity: [1, 0.7, 1] }}
-              transition={reducedMotion ? undefined : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
-            />
-          </motion.div>
-        </AnimatePresence>
-
         <div className={styles.stage} style={stageStyle}>
           <AnimatePresence initial={false} mode="sync">
             <FlavorScene device={device} flavor={activeFlavor} reducedMotion={reducedMotion} />

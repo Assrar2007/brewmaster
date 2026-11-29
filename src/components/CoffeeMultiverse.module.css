@@ -17,20 +17,6 @@
   background: #0b0806;
 }
 
-.atmosphere {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.atmosphere img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .stage {
   position: absolute;
   z-index: 1;
@@ -46,65 +32,6 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-}
-
-.worlds {
-  position: absolute;
-  z-index: 1;
-  display: block;
-  max-width: none;
-  object-fit: cover;
-}
-
-.portalGlow {
-  position: absolute;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.portalGlow img {
-  display: block;
-  max-width: none;
-  width: 100%;
-  height: 100%;
-}
-
-.portalGlowImage {
-  position: absolute;
-}
-
-.sceneFalloff {
-  position: absolute;
-  z-index: 3;
-  top: 565px;
-  left: 0;
-  width: 1440px;
-  height: 176px;
-  background: linear-gradient(180deg, rgba(11, 8, 6, 0) 0%, rgba(11, 8, 6, 0.5) 60%, #0b0806 100%);
-}
-
-.editorialScrim,
-.profileScrim {
-  position: absolute;
-  z-index: 4;
-  filter: blur(16px);
-  pointer-events: none;
-}
-
-.editorialScrim {
-  top: 550px;
-  left: -25px;
-  width: 435px;
-  height: 230px;
-  background: linear-gradient(90deg, #0b0806 0%, rgba(11, 8, 6, 0.87) 55%, rgba(11, 8, 6, 0) 100%);
-}
-
-.profileScrim {
-  top: 602px;
-  left: 1090px;
-  width: 375px;
-  height: 180px;
-  background: linear-gradient(270deg, #0b0806 0%, rgba(11, 8, 6, 0.69) 55%, rgba(11, 8, 6, 0) 100%);
 }
 
 .cupBounds {
@@ -140,87 +67,6 @@
   background-repeat: no-repeat;
   overflow: visible;
   filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.32));
-}
-
-.foregroundIngredients {
-  position: absolute;
-  z-index: 6;
-  inset: 0;
-  pointer-events: none;
-}
-
-.floatingIngredient {
-  position: absolute;
-  display: grid;
-  place-items: center;
-}
-
-.floatingIngredient img {
-  display: block;
-  max-width: none;
-  object-fit: cover;
-}
-
-.firstDesktopIngredient {
-  top: 497.69px;
-  left: 184px;
-  width: 94.847px;
-  height: 94.847px;
-}
-
-.firstDesktopIngredient img {
-  width: 74px;
-  height: 74px;
-  transform: rotate(-20deg);
-}
-
-.secondDesktopIngredient {
-  top: 354px;
-  left: 1200.59px;
-  width: 70.326px;
-  height: 70.326px;
-}
-
-.secondDesktopIngredient img {
-  width: 52px;
-  height: 52px;
-  transform: rotate(28deg);
-}
-
-.firstMobileIngredient {
-  top: 445.95px;
-  left: 16px;
-  width: 56.395px;
-  height: 56.395px;
-}
-
-.firstMobileIngredient img {
-  width: 44px;
-  height: 44px;
-  transform: rotate(-20deg);
-}
-
-.secondMobileIngredient {
-  top: 334px;
-  left: 312.57px;
-  width: 47.335px;
-  height: 47.335px;
-}
-
-.secondMobileIngredient img {
-  width: 35px;
-  height: 35px;
-  transform: rotate(28deg);
-}
-
-.particles {
-  position: absolute;
-  z-index: 7;
-  top: 0;
-  left: 0;
-  display: block;
-  max-width: none;
-  pointer-events: none;
 }
 
 .identity,
