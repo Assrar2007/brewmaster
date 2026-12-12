@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useScaledCanvas } from "../hooks/useScaledCanvas";
+import { useAutoAdvance, useInView } from "../hooks/useAutoAdvance";
+import BreathingWorlds from "./BreathingWorlds";
 import styles from "./CoffeeMultiverse.module.css";
 
 type FlavorId = "classic-espresso" | "vanilla-latte" | "dark-mocha" | "hazelnut-blend";
@@ -175,8 +177,14 @@ const artboardSize: Record<Device, { width: number; height: number }> = {
   mobile: { width: 390, height: 844 },
 };
 
+// Slow inhale / exhale used across the scene. Each element gets its own period so
+// the world never moves in lockstep.
+// Pair with there-and-back keyframes ([a, b, a]); duration is one full breath.
+const breathe = (duration: number, delay = 0) =>
+  ({ duration: duration * 2, ease: "easeInOut", repeat: Infinity, delay }) as const;
+
 function getAsset(device: Device, flavorId: FlavorId, name: string) {
-  if (name === "cup.png") return "/figma/flavour-world/images/original-cup-pixels-7e1505cb3b18.png";
+  if (name === "cup.png") return "/figma/flavour-world/images/cups-cutout.png";
   return `/figma/coffee-multiverse/${device}/${flavorId}/${name}`;
 }
 
@@ -232,10 +240,11 @@ function CupArtwork({
       <div className={styles.cupAngle} style={{ transform: `rotate(${cup.rotation}deg)` }}>
         <motion.div
           className={styles.cupFloat}
-          animate={reducedMotion ? { y: 0, rotate: 0 } : { y: [0, -12, 0, 8, 0], rotate: [0, -1.3, 0] }}
+          animate={reducedMotion ? { y: 0, rotate: 0, scale: 1 } : { y: [0, -16, 0], rotate: [0.6, -1.2, 0.6], scale: [1, 1.035, 1] }}
           transition={reducedMotion ? { duration: 0 } : {
-            y: { duration: 8, times: [0, 0.25, 0.5, 0.75, 1], ease: "easeInOut", repeat: Infinity },
-            rotate: { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity },
+            y: breathe(3.6),
+            rotate: breathe(5.2),
+            scale: breathe(3.6),
           }}
         >
           <div className={styles.cupArtwork} style={{ width: cup.artworkWidth, height: cup.artworkHeight }}>
@@ -258,7 +267,7 @@ function FlavorScene({
 }) {
   const desktop = device === "desktop";
   const world = desktop
-    ? { x: 80, y: 285, width: 1280, height: 455 }
+    ? { x: -60, y: 252, width: 1560, height: 555 }
     : { x: -175, y: 280, width: 740, height: 330 };
   const portal = desktop
     ? { x: 471, y: 595, width: 500, height: 116, inset: "-29.31% -6.8%" }
@@ -275,15 +284,7 @@ function FlavorScene({
       transition={{ duration: reducedMotion ? 0 : 0.45, ease: "easeOut" }}
       aria-hidden="true"
     >
-      <motion.img
-        className={styles.worlds}
-        src={getAsset(device, flavor.id, "worlds.png")}
-        alt=""
-        draggable={false}
-        style={{ left: world.x, top: world.y, width: world.width, height: world.height }}
-        animate={reducedMotion ? { x: 0, y: 0 } : { x: [0, -8, 0], y: [0, 5, 0] }}
-        transition={reducedMotion ? { duration: 0 } : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
-      />
+      <BreathingWorlds flavorId={flavor.id} box={world} reducedMotion={reducedMotion} />
 
       <motion.div
         className={styles.portalGlow}
@@ -293,11 +294,8 @@ function FlavorScene({
           width: portal.width,
           height: portal.height,
         }}
-        animate={reducedMotion ? { opacity: 1, scaleX: 1 } : { opacity: [1, 0.68, 1, 0.78, 1], scaleX: [1, 1.035, 1] }}
-        transition={reducedMotion ? { duration: 0 } : {
-          opacity: { duration: 8, times: [0, 0.25, 0.5, 0.75, 1], ease: "easeInOut", repeat: Infinity },
-          scaleX: { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity },
-        }}
+        animate={reducedMotion ? { opacity: 1, scaleX: 1 } : { opacity: [0.6, 1, 0.6], scaleX: [0.94, 1.08, 0.94], scaleY: [0.92, 1.1, 0.92] }}
+        transition={reducedMotion ? { duration: 0 } : { opacity: breathe(3.6), scaleX: breathe(3.6), scaleY: breathe(3.6) }}
       >
         <div className={styles.portalGlowImage} style={{ inset: portal.inset }}>
           <img
@@ -307,7 +305,6 @@ function FlavorScene({
           />
         </div>
       </motion.div>
-
       <div className={styles.sceneFalloff} />
       {desktop && (
         <>
@@ -320,8 +317,8 @@ function FlavorScene({
 
       <motion.div
         className={styles.foregroundIngredients}
-        animate={reducedMotion ? { x: 0, y: 0 } : { x: [0, desktop ? 11 : 4, 0], y: [0, desktop ? -8 : -4, 0] }}
-        transition={reducedMotion ? { duration: 0 } : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
+        animate={reducedMotion ? { x: 0, y: 0 } : { x: [0, desktop ? 16 : 6, 0], y: [desktop ? 6 : 3, desktop ? -14 : -6, desktop ? 6 : 3], rotate: [-1.5, 1.5, -1.5] }}
+        transition={reducedMotion ? { duration: 0 } : { x: breathe(7), y: breathe(4.8, 0.4), rotate: breathe(6) }}
       >
         {desktop ? (
           <>
@@ -350,8 +347,8 @@ function FlavorScene({
         alt=""
         draggable={false}
         style={{ width: artboard.width, height: artboard.height }}
-        animate={reducedMotion ? { opacity: 1, y: 0 } : { opacity: [1, 0.55, 1], y: [0, desktop ? -10 : -5, 0] }}
-        transition={reducedMotion ? { duration: 0 } : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
+        animate={reducedMotion ? { opacity: 1, y: 0 } : { opacity: [0.45, 1, 0.45], y: [desktop ? 8 : 4, desktop ? -14 : -7, desktop ? 8 : 4], scale: [1, 1.02, 1] }}
+        transition={reducedMotion ? { duration: 0 } : { opacity: breathe(2.8), y: breathe(6.2), scale: breathe(4.4) }}
       />
     </motion.div>
   );
@@ -363,10 +360,12 @@ export default function CoffeeMultiverse() {
   const reducedMotion = Boolean(useReducedMotion());
   const [activeId, setActiveId] = useState<FlavorId>("classic-espresso");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, 0.6);
   const viewport = useScaledCanvas(
     artboardSize[device].width,
     artboardSize[device].height,
-    desktop ? "cover" : "contain",
+    desktop ? "fill" : "contain",
   );
   const activeFlavor = flavors.find((flavor) => flavor.id === activeId) ?? flavors[0];
   const stageStyle = {
@@ -382,6 +381,9 @@ export default function CoffeeMultiverse() {
     if (focus) requestAnimationFrame(() => tabRefs.current[next]?.focus());
   };
 
+  // Slideshow: drift to the next world after giving the visitor time to look around.
+  useAutoAdvance(() => selectFlavor(flavors.indexOf(activeFlavor) + 1), 7000, inView, activeId);
+
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null;
     if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = index + 1;
@@ -394,9 +396,9 @@ export default function CoffeeMultiverse() {
   };
 
   return (
-    <section id="the-coffee-multiverse" className={styles.section} aria-label="The Coffee Multiverse">
+    <section ref={sectionRef} id="the-coffee-multiverse" className={styles.section} aria-label="The Coffee Multiverse">
       <div id="multiverse-selector" className={styles.viewport} ref={viewport.viewportRef}>
-        <AnimatePresence initial={false} mode="sync">
+        <AnimatePresence mode="sync">
           <motion.div
             key={`${device}-${activeId}-atmosphere`}
             className={styles.atmosphere}
@@ -410,17 +412,16 @@ export default function CoffeeMultiverse() {
               src={getAsset(device, activeId, "atmosphere.svg")}
               alt=""
               draggable={false}
-              animate={reducedMotion ? { opacity: 1 } : { opacity: [1, 0.7, 1] }}
-              transition={reducedMotion ? { duration: 0 } : { duration: 8, times: [0, 0.5, 1], ease: "easeInOut", repeat: Infinity }}
+              animate={reducedMotion ? { opacity: 1 } : { opacity: [0.75, 1, 0.75], scale: [1, 1.06, 1] }}
+              transition={reducedMotion ? { duration: 0 } : { opacity: breathe(4.6), scale: breathe(9) }}
             />
           </motion.div>
         </AnimatePresence>
 
         <div className={styles.stage} style={stageStyle}>
-          <AnimatePresence initial={false} mode="sync">
-            <FlavorScene device={device} flavor={activeFlavor} reducedMotion={reducedMotion} />
+          <AnimatePresence mode="sync">
+            <FlavorScene key={`${device}-${activeFlavor.id}-scene`} device={device} flavor={activeFlavor} reducedMotion={reducedMotion} />
           </AnimatePresence>
-
           <header className={styles.identity}>
             <span className={styles.brand}>BrewMaster</span>
             <span className={styles.sectionName}>04 {desktop ? "—" : "/"} BEYOND THE BREW</span>
@@ -429,7 +430,7 @@ export default function CoffeeMultiverse() {
           <div className={styles.introduction}>
             <p className={styles.introEyebrow}>FOUR WORLDS. ONE EXTRAORDINARY RITUAL.</p>
             {desktop ? (
-              <h1>The Coffee Multiverse</h1>
+              <h1 className={styles.breathingTitle}>The Coffee Multiverse</h1>
             ) : (
               <h1><span>The Coffee</span><span>Multiverse</span></h1>
             )}
@@ -457,7 +458,7 @@ export default function CoffeeMultiverse() {
             </motion.div>
           </AnimatePresence>
 
-          <a className={styles.exploreButton} href="#multiverse-selector">
+          <a className={`${styles.exploreButton} ${styles.breathingButton}`} href="#multiverse-selector">
             <span>Explore the Worlds</span>
             <img src={getSharedAsset(device, "arrow-up-right.svg")} alt="" aria-hidden="true" />
           </a>

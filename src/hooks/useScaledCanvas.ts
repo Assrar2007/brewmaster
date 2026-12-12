@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 export function useScaledCanvas(
   designWidth: number,
   designHeight: number,
-  fit: "contain" | "cover" = "contain",
+  fit: "contain" | "cover" | "fill" = "contain",
 ) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState({ scale: 1, cover: false });
@@ -18,6 +18,11 @@ export function useScaledCanvas(
       const horizontalScale = width / designWidth;
       const verticalScale = height / designHeight;
       const cover = fit === "cover" && horizontalScale >= verticalScale;
+      if (fit === "fill") {
+        // Fill the whole viewport, cropping whichever edge overflows, centred.
+        setLayout({ scale: Math.max(horizontalScale, verticalScale), cover: false });
+        return;
+      }
       setLayout({
         scale: cover ? horizontalScale : Math.min(horizontalScale, verticalScale),
         cover,

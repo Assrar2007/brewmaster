@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-} from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useInView } from "../hooks/useAutoAdvance";
 import {
   createBrewingRenderer,
   type BrewingRenderer,
@@ -17,6 +12,10 @@ import styles from "./BrewingExperience.module.css";
 type BrewingManifest = {
   flavors: Record<FlavorId, BrewingSequence>;
 };
+
+// Autoplay timing: frames play slowly, the finished cup is held, then the next flavour starts.
+const PLAY_MS = 10500;
+const HOLD_MS = 3200;
 
 type FlavorCopy = {
   id: FlavorId;
@@ -101,10 +100,8 @@ export default function BrewingExperience() {
   const [frameError, setFrameError] = useState(false);
   const [progressPercent, setProgressPercent] = useState(0);
   const activeFlavor = flavorCopy.find((flavor) => flavor.id === activeId) ?? flavorCopy[0];
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
+  // Only play once the section fills the screen, not while it is still sliding in.
+  const inView = useInView(sectionRef, 0.92);
   const endingBlend = Math.max(0, Math.min((progressPercent - 89) / 11, 1));
 
   useEffect(() => {
@@ -154,13 +151,55 @@ export default function BrewingExperience() {
     rendererRef.current?.update(activeId, progressRef.current);
   }, [activeId, reducedMotion]);
 
-  useMotionValueEvent(scrollYProgress, "change", (value) => {
-    const progress = Math.max(0, Math.min(value, 1));
+  const setProgress = useCallback((progress: number) => {
     progressRef.current = progress;
     rendererRef.current?.update(flavorRef.current, progress);
     const nextPercent = Math.round(progress * 100);
     setProgressPercent((previous) => (previous === nextPercent ? previous : nextPercent));
-  });
+  }, []);
+
+  // Arriving or leaving rewinds to the beginning (first flavour, first frame), so the
+  // visitor always sees the show from the start and never a half-played sequence.
+  useEffect(() => {
+    const first = flavorCopy[0].id;
+    flavorRef.current = first;
+    progressRef.current = 0;
+    rendererRef.current?.update(first, 0);
+    setProgressPercent(0);
+    setActiveId(first);
+  }, [inView]);
+
+  // Autoplay while on screen: brew frame by frame, hold the finished cup, then move on.
+  useEffect(() => {
+    if (!inView || !manifest) return;
+    let rafId = 0;
+    let holdTimer = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 100);
+      last = now;
+      const next = reducedMotion ? 1 : Math.min(1, progressRef.current + dt / PLAY_MS);
+      setProgress(next);
+      if (next < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        holdTimer = window.setTimeout(() => {
+          const index = flavorCopy.findIndex((flavor) => flavor.id === flavorRef.current);
+          const nextFlavor = flavorCopy[(index + 1) % flavorCopy.length].id;
+          flavorRef.current = nextFlavor;
+          progressRef.current = 0;
+          rendererRef.current?.update(nextFlavor, 0);
+          setProgressPercent(0);
+          setActiveId(nextFlavor);
+        }, reducedMotion ? 6000 : HOLD_MS);
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(holdTimer);
+    };
+  }, [inView, manifest, activeId, reducedMotion, setProgress]);
 
   const selectFlavor = useCallback((id: FlavorId, focus = false) => {
     if (id === flavorRef.current) return;
@@ -169,8 +208,6 @@ export default function BrewingExperience() {
     setProgressPercent(0);
     setActiveId(id);
     rendererRef.current?.update(id, 0);
-    const section = sectionRef.current;
-    if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
     if (focus) {
       const index = flavorCopy.findIndex((flavor) => flavor.id === id);
       tabRefs.current[index]?.focus({ preventScroll: true });
@@ -287,7 +324,7 @@ export default function BrewingExperience() {
         </div>
 
         <div className={styles.status} role="status" aria-live="polite">
-          {manifestError ? manifestError : frameError ? "A frame could not be loaded. Scroll to continue the sequence." : loading ? "Preparing the brew…" : ""}
+          {manifestError ? manifestError : frameError ? "A frame could not be loaded. The sequence will continue." : loading ? "Preparing the brew…" : ""}
         </div>
 
         <motion.div
@@ -307,7 +344,7 @@ export default function BrewingExperience() {
         </motion.div>
       </div>
       <span className={styles.srOnly} id="brewing-flavour-copy">
-        {activeFlavor.name}. {activeFlavor.description} Use the flavour selector to change the sequence. Scroll to play or reverse the brewing frames.
+        {activeFlavor.name}. {activeFlavor.description} Use the flavour selector to change the sequence. The brewing frames play automatically, then the next flavour begins.
       </span>
     </section>
   );

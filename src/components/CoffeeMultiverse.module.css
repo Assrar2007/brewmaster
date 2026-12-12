@@ -644,3 +644,45 @@
     transition: none;
   }
 }
+
+/* Living, breathing details */
+.atmosphere img { will-change: transform, opacity; transform-origin: 50% 45%; }
+.worlds, .cupFloat, .portalGlow, .foregroundIngredients, .particles { will-change: transform, opacity; }
+.worlds { transform-origin: 50% 60%; }
+
+.breathingTitle {
+  animation: titleBreath 5.5s ease-in-out infinite alternate;
+}
+@keyframes titleBreath {
+  from { text-shadow: 0 0 0 rgba(213, 163, 104, 0); letter-spacing: 0; }
+  to { text-shadow: 0 0 28px rgba(213, 163, 104, 0.35); letter-spacing: 0.006em; }
+}
+
+.breathingButton {
+  animation: buttonBreath 3.6s ease-in-out infinite alternate;
+}
+@keyframes buttonBreath {
+  from { box-shadow: 0 0 0 0 rgba(247, 235, 216, 0); }
+  to { box-shadow: 0 0 0 7px rgba(247, 235, 216, 0.08), 0 0 26px rgba(213, 163, 104, 0.28); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathingTitle, .breathingButton { animation: none; }
+}
+
+/* Worlds split into layers: additive blending inside an isolated group rebuilds the image exactly at rest */
+.worldPieces {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  isolation: isolate;
+}
+.worldPiece {
+  position: absolute;
+  display: block;
+  max-width: none;
+  mix-blend-mode: plus-lighter;
+  will-change: transform;
+  pointer-events: none;
+}

@@ -39,7 +39,6 @@ function timedWordLine(
               duration: timing.duration,
               times: [0, start, end, 1],
               ease: ["easeOut", "easeOut", "linear"],
-              repeat: Infinity,
             }}
           >
             {word}

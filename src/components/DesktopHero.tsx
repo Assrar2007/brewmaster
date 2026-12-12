@@ -118,7 +118,6 @@ function timedWordLine(
               duration: timing.duration,
               times: [0, start, end, 1],
               ease: ["easeOut", "easeOut", "linear"],
-              repeat: Infinity,
             }}
           >
             {word}
@@ -155,11 +154,18 @@ function DesktopCup({ cup, reduceMotion }: { cup: CupSpec; reduceMotion: boolean
         animate={reduceMotion ? finalCup : cup.motion.animate}
         transition={reduceMotion ? undefined : cup.motion.transition}
       >
-        <div
-          className={`${styles.cupMask} ${cup.maskClass}`}
+        <motion.div
+          className={styles.cupFloat}
+          initial={reduceMotion ? undefined : cup.motion.float.initial}
+          animate={reduceMotion ? undefined : cup.motion.float.animate}
+          transition={reduceMotion ? undefined : cup.motion.float.transition}
         >
-          <img className={styles.originalPixels} style={cup.artworkOffset} src={artworkUrl} alt="" draggable={false} />
-        </div>
+          <div
+            className={`${styles.cupMask} ${cup.maskClass}`}
+          >
+            <img className={styles.originalPixels} style={cup.artworkOffset} src={artworkUrl} alt="" draggable={false} />
+          </div>
+        </motion.div>
       </motion.div>
     </>
   );

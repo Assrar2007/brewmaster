@@ -1,8 +1,5 @@
 import type { MotionProps, Transition } from "motion/react";
 
-const bounceBack = (t: number) =>
-  1 - Math.exp(-t * 7.7967) * (Math.cos(t * 5.4422) + 1.4327 * Math.sin(t * 5.4422));
-
 type CupAnimation = Pick<MotionProps, "initial" | "animate" | "transition">;
 
 export const desktopBackgroundMotion: CupAnimation = {
@@ -15,89 +12,63 @@ export const desktopBackgroundMotion: CupAnimation = {
     y: [-6.75, 0, 0],
   },
   transition: {
-    opacity: { duration: 24.5, times: [0, 0.0367, 1], ease: ["easeOut", "linear"], repeat: Infinity },
-    scaleX: { duration: 24.5, times: [0, 0.051, 1], ease: ["easeOut", "linear"], repeat: Infinity },
-    scaleY: { duration: 24.5, times: [0, 0.051, 1], ease: ["easeOut", "linear"], repeat: Infinity },
-    x: { duration: 24.5, times: [0, 0.051, 1], ease: ["easeOut", "linear"], repeat: Infinity },
-    y: { duration: 24.5, times: [0, 0.051, 1], ease: ["easeOut", "linear"], repeat: Infinity },
+    opacity: { duration: 24.5, times: [0, 0.0367, 1], ease: ["easeOut", "linear"] },
+    scaleX: { duration: 24.5, times: [0, 0.051, 1], ease: ["easeOut", "linear"] },
+    scaleY: { duration: 24.5, times: [0, 0.051, 1], ease: ["easeOut", "linear"] },
+    x: { duration: 24.5, times: [0, 0.051, 1], ease: ["easeOut", "linear"] },
+    y: { duration: 24.5, times: [0, 0.051, 1], ease: ["easeOut", "linear"] },
   },
 };
 
-const cupTimes = {
-  espresso: [0, 0.1082, 0.1531, 0.1959, 0.2694, 0.3429, 0.4163, 0.4898, 0.5633, 0.6367, 0.7102, 0.7837, 0.8571, 1],
-  vanilla: [0, 0.1184, 0.1633, 0.2016, 0.2751, 0.3486, 0.422, 0.4955, 0.569, 0.6424, 0.7159, 0.7894, 0.8629, 1],
-  mocha: [0, 0.1286, 0.1735, 0.2073, 0.2808, 0.3543, 0.4278, 0.5012, 0.5747, 0.6482, 0.7216, 0.7951, 0.8686, 1],
-  hazelnut: [0, 0.1388, 0.1837, 0.2131, 0.2865, 0.36, 0.4335, 0.5069, 0.5804, 0.6539, 0.7273, 0.8008, 0.8743, 1],
-} as const;
+const glide = [0.16, 1, 0.3, 1] as const;
 
-const cupBobEase = (count: number) =>
-  ["easeOut", bounceBack, ...Array.from({ length: Math.max(0, count - 2) }, () => "easeInOut")] as const;
+type CupMotion = CupAnimation & { float: CupAnimation };
 
+// Fly in once with a smooth glide, then hand off to a slow continuous float (no loop reset).
 function cupAnimation(
-  name: keyof typeof cupTimes,
   initial: { rotate: number; scaleX: number; scaleY: number; x: number; y: number },
-  arrival: number,
+  delay: number,
   bob: { rotate: number; x: number; y: number },
-): CupAnimation {
-  const times = cupTimes[name];
-  const cupEases = cupBobEase(times.length - 1);
+  floatDuration: number,
+): CupMotion {
   return {
     initial: { opacity: 0, ...initial },
-    animate: {
-      opacity: [0, 0, 1, 1],
-      rotate: [initial.rotate, initial.rotate, 0, ...Array.from({ length: 10 }, (_, index) => (index % 2 === 0 ? bob.rotate : 0)), 0],
-      scaleX: [initial.scaleX, initial.scaleX, 1, 1],
-      scaleY: [initial.scaleY, initial.scaleY, 1, 1],
-      x: [initial.x, initial.x, 0, ...Array.from({ length: 10 }, (_, index) => (index % 2 === 0 ? bob.x : 0)), 0],
-      y: [initial.y, initial.y, 0, ...Array.from({ length: 10 }, (_, index) => (index % 2 === 0 ? bob.y : 0)), 0],
-    },
+    animate: { opacity: 1, rotate: 0, scaleX: 1, scaleY: 1, x: 0, y: 0 },
     transition: {
-      opacity: { duration: 24.5, times: [0, arrival, arrival + 0.0098, 1], ease: ["easeOut", "easeOut", "linear"], repeat: Infinity },
-      rotate: { duration: 24.5, times, ease: cupEases, repeat: Infinity },
-      scaleX: { duration: 24.5, times: [0, arrival, arrival + 0.045, 1], ease: ["easeOut", bounceBack, "easeInOut"], repeat: Infinity },
-      scaleY: { duration: 24.5, times: [0, arrival, arrival + 0.045, 1], ease: ["easeOut", bounceBack, "easeInOut"], repeat: Infinity },
-      x: { duration: 24.5, times, ease: cupEases, repeat: Infinity },
-      y: { duration: 24.5, times, ease: cupEases, repeat: Infinity },
+      default: { duration: 1.9, ease: glide, delay },
+      opacity: { duration: 0.7, ease: "easeOut", delay },
     },
-  } as CupAnimation;
+    float: {
+      initial: { x: 0, y: 0, rotate: 0 },
+      animate: { x: [0, bob.x * 2, 0], y: [0, bob.y * 2.2, 0], rotate: [0, bob.rotate * 3, 0] },
+      transition: { duration: floatDuration, ease: "easeInOut", repeat: Infinity, delay: delay + 1.9 },
+    },
+  } as CupMotion;
 }
 
 export const desktopCupMotions = {
-  espresso: cupAnimation("espresso", { rotate: 9, scaleX: 0.86, scaleY: 0.86, x: -547.104, y: 12.569 }, 0.1082, { rotate: -0.3, x: -2.827, y: -3.997 }),
-  vanilla: cupAnimation("vanilla", { rotate: -7, scaleX: 0.86, scaleY: 0.86, x: -2.485, y: 800.275 }, 0.1184, { rotate: 0.3, x: 2.97, y: -7.958 }),
-  mocha: cupAnimation("mocha", { rotate: 8, scaleX: 0.86, scaleY: 0.86, x: 61.661, y: -792.512 }, 0.1286, { rotate: -0.25, x: -2.696, y: -4.65 }),
-  hazelnut: cupAnimation("hazelnut", { rotate: -9, scaleX: 0.86, scaleY: 0.86, x: 633.02, y: 61.876 }, 0.1388, { rotate: 0.28, x: 2.731, y: -6.869 }),
+  espresso: cupAnimation({ rotate: 9, scaleX: 0.86, scaleY: 0.86, x: -547.104, y: 12.569 }, 0.35, { rotate: -0.3, x: -2.827, y: -3.997 }, 6.2),
+  vanilla: cupAnimation({ rotate: -7, scaleX: 0.86, scaleY: 0.86, x: -2.485, y: 800.275 }, 0.5, { rotate: 0.3, x: 2.97, y: -7.958 }, 6.8),
+  mocha: cupAnimation({ rotate: 8, scaleX: 0.86, scaleY: 0.86, x: 61.661, y: -792.512 }, 0.65, { rotate: -0.25, x: -2.696, y: -4.65 }, 5.9),
+  hazelnut: cupAnimation({ rotate: -9, scaleX: 0.86, scaleY: 0.86, x: 633.02, y: 61.876 }, 0.8, { rotate: 0.28, x: 2.731, y: -6.869 }, 6.5),
 };
 
-const shadowTimes = {
-  espresso: [0, 0.1082, 0.1531, 0.1959, 0.2694, 0.3429, 0.4163, 0.4898, 0.5633, 0.6367, 0.7102, 0.7837, 0.8571, 1],
-  vanilla: [0, 0.1184, 0.1633, 0.2016, 0.2751, 0.3486, 0.422, 0.4955, 0.569, 0.6424, 0.7159, 0.7894, 0.8629, 1],
-  mocha: [0, 0.1286, 0.1735, 0.2073, 0.2808, 0.3543, 0.4278, 0.5012, 0.5747, 0.6482, 0.7216, 0.7951, 0.8686, 1],
-  hazelnut: [0, 0.1388, 0.1837, 0.2131, 0.2865, 0.36, 0.4335, 0.5069, 0.5804, 0.6539, 0.7273, 0.8008, 0.8743, 1],
-} as const;
-
-function shadowAnimation(name: keyof typeof shadowTimes): CupAnimation {
-  const times = shadowTimes[name];
-  const values = [0.8, 0.8, 1, ...Array.from({ length: 10 }, (_, index) => (index % 2 === 0 ? 1.04 : 1)), 1];
-  const yValues = [0.85, 0.85, 1, ...Array.from({ length: 10 }, (_, index) => (index % 2 === 0 ? 1.06 : 1)), 1];
-  const opacity = [0, 0, 0.09, 0.065, 0.09, 0.065, 0.09, 0.065, 0.09, 0.065, 0.09, 0.065, 0.09, 0.09];
-  const scaleEases = cupBobEase(times.length - 1);
+function shadowAnimation(cup: CupMotion): CupAnimation {
+  const delay = (cup.transition as { default: { delay: number } }).default.delay;
   return {
     initial: { opacity: 0, scaleX: 0.8, scaleY: 0.85 },
-    animate: { opacity, scaleX: values, scaleY: yValues },
+    animate: { opacity: [0, 0.09, 0.07, 0.09], scaleX: [0.8, 1, 1.04, 1], scaleY: [0.85, 1, 1.06, 1] },
     transition: {
-      opacity: { duration: 24.5, times, ease: scaleEases, repeat: Infinity },
-      scaleX: { duration: 24.5, times, ease: scaleEases, repeat: Infinity },
-      scaleY: { duration: 24.5, times, ease: scaleEases, repeat: Infinity },
+      default: { duration: 1.9, ease: glide, delay },
     },
   } as CupAnimation;
 }
 
 export const desktopShadowMotions = {
-  espresso: shadowAnimation("espresso"),
-  vanilla: shadowAnimation("vanilla"),
-  mocha: shadowAnimation("mocha"),
-  hazelnut: shadowAnimation("hazelnut"),
+  espresso: shadowAnimation(desktopCupMotions.espresso),
+  vanilla: shadowAnimation(desktopCupMotions.vanilla),
+  mocha: shadowAnimation(desktopCupMotions.mocha),
+  hazelnut: shadowAnimation(desktopCupMotions.hazelnut),
 };
 
 const desktopLoop = 24.5;
@@ -105,8 +76,8 @@ const mobileLoop = 8.9;
 
 function entrance(y: number, start: number, end: number, duration: number): CupAnimation {
   const transition: Transition = {
-    opacity: { duration, times: [0, start, end, 1], ease: ["easeOut", "easeOut", "linear"], repeat: Infinity },
-    y: { duration, times: [0, start, end, 1], ease: ["easeOut", "easeOut", "linear"], repeat: Infinity },
+    opacity: { duration, times: [0, start, end, 1], ease: ["easeOut", "easeOut", "linear"] },
+    y: { duration, times: [0, start, end, 1], ease: ["easeOut", "easeOut", "linear"] },
   };
   return {
     initial: { opacity: 0, y },
@@ -127,11 +98,11 @@ export const mobileArtworkMotion: CupAnimation = {
   initial: { opacity: 0, scaleX: 1.025, scaleY: 1.025, x: -4.875, y: -10.55 },
   animate: { opacity: [0, 1, 1], scaleX: [1.025, 1, 1], scaleY: [1.025, 1, 1], x: [-4.875, 0, 0], y: [-10.55, 0, -2, 0, -2, 0] },
   transition: {
-    opacity: { duration: mobileLoop, times: [0, 0.1067, 1], ease: ["easeOut", "linear"], repeat: Infinity },
-    scaleX: { duration: mobileLoop, times: [0, 0.191, 1], ease: ["easeOut", "linear"], repeat: Infinity },
-    scaleY: { duration: mobileLoop, times: [0, 0.191, 1], ease: ["easeOut", "linear"], repeat: Infinity },
-    x: { duration: mobileLoop, times: [0, 0.191, 1], ease: ["easeOut", "linear"], repeat: Infinity },
-    y: { duration: mobileLoop, times: [0, 0.191, 0.3933, 0.5955, 0.7978, 1], ease: ["easeOut", "easeInOut", "easeInOut", "easeInOut", "easeInOut"], repeat: Infinity },
+    opacity: { duration: mobileLoop, times: [0, 0.1067, 1], ease: ["easeOut", "linear"] },
+    scaleX: { duration: mobileLoop, times: [0, 0.191, 1], ease: ["easeOut", "linear"] },
+    scaleY: { duration: mobileLoop, times: [0, 0.191, 1], ease: ["easeOut", "linear"] },
+    x: { duration: mobileLoop, times: [0, 0.191, 1], ease: ["easeOut", "linear"] },
+    y: { duration: mobileLoop, times: [0, 0.191, 0.3933, 0.5955, 0.7978, 1], ease: ["easeOut", "easeInOut", "easeInOut", "easeInOut", "easeInOut"] },
   },
 };
 

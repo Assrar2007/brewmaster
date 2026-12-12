@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
 import {
   AnimatePresence,
+  easeOut,
   motion,
+  useSpring,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -9,6 +11,7 @@ import {
 } from "motion/react";
 import arrowUpRight from "../assets/figma/flavour-world/espresso/arrow-up-right.svg";
 import { useScaledCanvas } from "../hooks/useScaledCanvas";
+import { useAutoAdvance, useInView } from "../hooks/useAutoAdvance";
 import styles from "./FlavourWorld.module.css";
 
 type FlavorId = "classic-espresso" | "vanilla-latte" | "dark-mocha" | "hazelnut-blend";
@@ -152,11 +155,14 @@ function FlavourCanvas({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
-  const entranceEnd = device === "desktop" ? 0.2 : 0.12;
-  const sceneOpacity = useTransform(scrollYProgress, [0, entranceEnd], [0.18, 1]);
-  const dropY = useTransform(scrollYProgress, [0, entranceEnd], [device === "desktop" ? -350 : -215, 0]);
-  const cupSpin = useTransform(scrollYProgress, [0, entranceEnd], [-540, 0]);
-  const cupScale = useTransform(scrollYProgress, [0, entranceEnd], [device === "desktop" ? 0.72 : 0.76, 1]);
+  // Smooth raw scroll so the cup glides instead of jumping with each wheel tick.
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.6, restDelta: 0.0005 });
+  const entranceEnd = device === "desktop" ? 0.6 : 0.5;
+  const ease = { ease: easeOut };
+  const sceneOpacity = useTransform(smoothProgress, [0, entranceEnd * 0.6], [0.18, 1]);
+  const dropY = useTransform(smoothProgress, [0, entranceEnd], [device === "desktop" ? -350 : -215, 0], ease);
+  const cupSpin = useTransform(smoothProgress, [0, entranceEnd], [-200, 0], ease);
+  const cupScale = useTransform(smoothProgress, [0, entranceEnd], [device === "desktop" ? 0.72 : 0.76, 1], ease);
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     const next = value > 0.025;
@@ -174,7 +180,7 @@ function FlavourCanvas({
 
   return (
     <div className={styles.viewport} ref={viewport.viewportRef}>
-      <AnimatePresence initial={false} mode="sync">
+      <AnimatePresence mode="sync">
         <motion.div
           key={`${active.id}-viewport-background`}
           className={styles.viewportBackground}
@@ -182,14 +188,14 @@ function FlavourCanvas({
           style={{ backgroundImage: `url("${asset(device, active.id, "background")}")` }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.6, ease: "easeOut" } }}
           transition={flavorLayerTransition}
         />
       </AnimatePresence>
       <motion.div className={styles.artwork} style={sceneStyle} aria-hidden="true">
         <div className={styles.stage} style={canvasStyle}>
           <div className={styles.artboard}>
-            <AnimatePresence initial={false} mode="sync">
+            <AnimatePresence mode="sync">
               <motion.object
                 key={`${active.id}-shadow`}
                 className={`${styles.layer} ${styles.shadow}`}
@@ -199,29 +205,14 @@ function FlavourCanvas({
                 type="image/svg+xml"
                 initial={{ opacity: 0, scaleX: 0.78 }}
                 animate={reduced ? { opacity: 1, scaleX: 1 } : { opacity: [0.72, 0.9, 0.72], scaleX: [0.91, 1, 0.91] }}
-                exit={{ opacity: 0 }}
+                exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.6, ease: "easeOut" } }}
                 transition={reduced ? { duration: 0 } : { duration: 5.6, repeat: Infinity, ease: "easeInOut" }}
                 style={{ transformOrigin: device === "desktop" ? "74% 78%" : "50% 68%" }}
               />
             </AnimatePresence>
 
-            <AnimatePresence initial={false} mode="sync">
-              <motion.object
-                key={`${active.id}-back-splash`}
-                className={`${styles.layer} ${styles.backSplash}`}
-                data={asset(device, active.id, "back-splash")}
-                aria-hidden="true"
-                tabIndex={-1}
-                type="image/svg+xml"
-                initial={{ opacity: 0 }}
-                animate={reduced ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0], rotate: [0, -1.1, 0], scale: [1, 1.012, 1] }}
-                exit={{ opacity: 0 }}
-                transition={reduced ? { duration: 0 } : { duration: 8.2, repeat: Infinity, ease: "easeInOut" }}
-                style={{ transformOrigin: device === "desktop" ? "74% 47%" : "52% 45%" }}
-              />
-            </AnimatePresence>
 
-            <AnimatePresence initial={false} mode="sync">
+            <AnimatePresence mode="sync">
               <motion.object
                 key={`${active.id}-particles`}
                 className={`${styles.layer} ${styles.particles}`}
@@ -230,8 +221,8 @@ function FlavourCanvas({
                 tabIndex={-1}
                 type="image/svg+xml"
                 initial={{ opacity: 0 }}
-                animate={reduced ? { opacity: 1 } : { opacity: [0.64, 1, 0.64], y: [0, -5, 0] }}
-                exit={{ opacity: 0 }}
+                animate={reduced ? { opacity: 1 } : { opacity: [0.9, 1, 0.9], y: [0, -5, 0] }}
+                exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.6, ease: "easeOut" } }}
                 transition={reduced ? { duration: 0 } : { duration: 6.8, repeat: Infinity, ease: "easeInOut" }}
                 style={{ transformOrigin: "72% 48%" }}
               />
@@ -244,7 +235,22 @@ function FlavourCanvas({
                 transition={reduced ? undefined : { duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
                 style={{ transformOrigin: cupOrigin }}
               >
-                <AnimatePresence initial={false} mode="sync">
+                  <AnimatePresence mode="sync">
+                    <motion.object
+                      key={`${active.id}-back-splash`}
+                      className={`${styles.layer} ${styles.backSplash}`}
+                      data={asset(device, active.id, "back-splash")}
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      type="image/svg+xml"
+                      initial={{ opacity: 0 }}
+                      animate={reduced ? { opacity: 1 } : { opacity: 1, scale: [1, 1.015, 1], rotate: [0, -0.8, 0] }}
+                      exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.6, ease: "easeOut" } }}
+                      transition={reduced ? { duration: 0 } : { duration: 5.8, repeat: Infinity, ease: "easeInOut", opacity: { duration: 0.6 } }}
+                      style={{ transformOrigin: device === "desktop" ? "74% 47%" : "52% 45%" }}
+                    />
+                  </AnimatePresence>
+                <AnimatePresence mode="sync">
                   <motion.object
                     key={`${active.id}-cup`}
                     className={`${styles.layer} ${styles.cup}`}
@@ -252,31 +258,31 @@ function FlavourCanvas({
                     aria-hidden="true"
                     tabIndex={-1}
                     type="image/svg+xml"
-                    initial={reduced ? { opacity: 0 } : { opacity: 0, rotate: -150, scale: 0.68, x: -40, y: 30 }}
+                    initial={reduced ? { opacity: 0 } : { opacity: 0, rotate: -24, scale: 0.9, x: -30, y: 24 }}
                     animate={{ opacity: 1, rotate: 0, scale: 1, x: 0, y: 0 }}
-                    exit={reduced ? { opacity: 0 } : { opacity: 0, rotate: 220, scale: 0.72, x: 55, y: -95 }}
-                    transition={reduced ? { duration: 0 } : { duration: 0.74, ease: [0.22, 1, 0.36, 1] }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, rotate: 18, scale: 0.94, x: 30, y: -20 }}
+                    transition={reduced ? { duration: 0 } : { duration: 1.1, ease: [0.16, 1, 0.3, 1], opacity: { duration: 0.6, ease: "easeOut" } }}
                     style={{ transformOrigin: cupOrigin }}
                   />
                 </AnimatePresence>
+                  <AnimatePresence mode="sync">
+                    <motion.object
+                      key={`${active.id}-front-splash`}
+                      className={`${styles.layer} ${styles.frontSplash}`}
+                      data={asset(device, active.id, "front-splash")}
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      type="image/svg+xml"
+                      initial={{ opacity: 0 }}
+                      animate={reduced ? { opacity: 1 } : { opacity: 1, scale: [1, 1.012, 1], rotate: [0, 0.8, 0] }}
+                      exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.6, ease: "easeOut" } }}
+                      transition={reduced ? { duration: 0 } : { duration: 5.8, repeat: Infinity, ease: "easeInOut", opacity: { duration: 0.6 } }}
+                      style={{ transformOrigin: device === "desktop" ? "77% 69%" : "50% 59%" }}
+                    />
+                  </AnimatePresence>
               </motion.div>
             </motion.div>
 
-            <AnimatePresence initial={false} mode="sync">
-              <motion.object
-                key={`${active.id}-front-splash`}
-                className={`${styles.layer} ${styles.frontSplash}`}
-                data={asset(device, active.id, "front-splash")}
-                aria-hidden="true"
-                tabIndex={-1}
-                type="image/svg+xml"
-                initial={{ opacity: 0 }}
-                animate={reduced ? { opacity: 1 } : { opacity: 1, y: [0, 3, 0], rotate: [0, 1.2, 0] }}
-                exit={{ opacity: 0 }}
-                transition={reduced ? { duration: 0 } : { duration: 6.4, repeat: Infinity, ease: "easeInOut" }}
-                style={{ transformOrigin: device === "desktop" ? "77% 69%" : "50% 59%" }}
-              />
-            </AnimatePresence>
 
             <div className={styles.ingredientSet} aria-hidden="true">
               {ingredientOrigins[device].map(([x, y], index) => (
@@ -289,13 +295,13 @@ function FlavourCanvas({
                   type="image/svg+xml"
                   initial={{ opacity: 0 }}
                   animate={reduced ? { opacity: 1 } : { opacity: 1, y: [0, index % 2 ? 5 : -6, 0], rotate: [0, index % 2 ? -11 : 12, 0] }}
-                  transition={reduced ? { duration: 0 } : { duration: 6 + index * 0.75, repeat: Infinity, ease: "easeInOut", delay: index * 0.12 }}
+                  transition={reduced ? { duration: 0 } : { duration: 6 + index * 0.75, repeat: Infinity, ease: "easeInOut", delay: index * 0.12, opacity: { duration: 0.6, ease: "easeOut" } }}
                   style={{ transformOrigin: `${x}% ${y}%` }}
                 />
               ))}
             </div>
 
-            <AnimatePresence initial={false} mode="sync">
+            <AnimatePresence mode="sync">
               <motion.object
                 key={`${active.id}-foreground`}
                 className={`${styles.layer} ${styles.foreground}`}
@@ -305,7 +311,7 @@ function FlavourCanvas({
                 type="image/svg+xml"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+                exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.6, ease: "easeOut" } }}
                 transition={flavorLayerTransition}
               />
             </AnimatePresence>
@@ -363,6 +369,15 @@ export default function FlavourWorld() {
   const [activeId, setActiveId] = useState<FlavorId>("classic-espresso");
   const flavor = flavors.find((item) => item.id === activeId) ?? flavors[0];
   const sceneRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(viewportRef, 0.6);
+  // Slideshow: show each flavour for a few seconds, then move to the next one.
+  useAutoAdvance(
+    () => setActiveId((current) => flavors[(flavors.findIndex((item) => item.id === current) + 1) % flavors.length].id),
+    6000,
+    inView,
+    activeId,
+  );
 
   return (
     <section
@@ -371,7 +386,7 @@ export default function FlavourWorld() {
       className={`${styles.scrollSection} ${desktop ? styles.desktopSection : styles.mobileSection}`}
       aria-label="Enter the Flavour World"
     >
-      <div className={styles.stickyViewport}>
+      <div className={styles.stickyViewport} ref={viewportRef}>
         <FlavourCanvas
           key={desktop ? "desktop-canvas" : "mobile-canvas"}
           device={desktop ? "desktop" : "mobile"}

@@ -1,7 +1,8 @@
 .scrollSection {
   position: relative;
   z-index: 3;
-  height: 360svh;
+  height: 100svh;
+  min-height: 560px;
   background: #1b100b;
   color: #f7ebd8;
 }
@@ -320,7 +321,8 @@
 
 @media (max-width: 760px) {
   .scrollSection {
-    height: 330svh;
+    height: 100svh;
+    min-height: 540px;
   }
 
   .stickyViewport {

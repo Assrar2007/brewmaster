@@ -5,8 +5,8 @@
   margin-top: 0;
 }
 
-.desktopSection { height: 192svh; }
-.mobileSection { height: 220svh; }
+.desktopSection { height: 230svh; }
+.mobileSection { height: 240svh; }
 
 .stickyViewport {
   position: sticky;
@@ -74,12 +74,15 @@
 .backSplash { z-index: 2; }
 .particles { z-index: 3; }
 .cupFlight {
+  will-change: transform;
+  backface-visibility: hidden;
   position: absolute;
   z-index: 4;
   inset: 0;
   pointer-events: none;
 }
 .cupFloat {
+  will-change: transform;
   position: absolute;
   inset: 0;
 }
