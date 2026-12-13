@@ -369,3 +369,21 @@
     scroll-behavior: auto !important;
   }
 }
+
+.iconButton { position: relative; cursor: pointer; }
+.bagBadge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  display: grid;
+  min-width: 16px;
+  height: 16px;
+  place-items: center;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--bm-caramel);
+  color: var(--bm-ivory);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+}

@@ -11,6 +11,7 @@ import {
 } from "motion/react";
 import arrowUpRight from "../assets/figma/flavour-world/espresso/arrow-up-right.svg";
 import { useScaledCanvas } from "../hooks/useScaledCanvas";
+import { linkTo } from "../shop/router";
 import { useAutoAdvance, useInView } from "../hooks/useAutoAdvance";
 import styles from "./FlavourWorld.module.css";
 
@@ -322,7 +323,8 @@ function FlavourCanvas({
       <div className={`${styles.stage} ${styles.controls}`} style={canvasStyle}>
         <a
           className={styles.exploreButton}
-          href="#flavour-selector"
+          href={`/product/${active.id}`}
+          onClick={linkTo(`/product/${active.id}`)}
           style={{ "--button-bg": active.ctaBackground, "--button-fg": active.ctaForeground } as CSSProperties}
           tabIndex={canInteract ? 0 : -1}
         >

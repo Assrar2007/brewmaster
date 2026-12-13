@@ -11,6 +11,8 @@ import {
   desktopShadowMotions,
   desktopSubheadline,
 } from "../animations";
+import { useCart } from "../shop/cart";
+import { linkTo } from "../shop/router";
 import backgroundUrl from "../assets/figma/desktop/environment.png";
 import artworkUrl from "../assets/figma/desktop/original-artwork-pixels.png";
 import espressoShadow from "../assets/figma/desktop/shadows/classic-espresso.svg";
@@ -177,6 +179,7 @@ function icon(src: string, label: string, className: string) {
 
 export default function DesktopHero() {
   const reduceMotion = Boolean(useReducedMotion());
+  const cart = useCart();
   const { viewportRef, stageStyle } = useScaledCanvas(1440, 900);
   return (
     <section className={styles.viewport} ref={viewportRef} aria-label="BrewMaster desktop home hero">
@@ -215,10 +218,11 @@ export default function DesktopHero() {
               <button className={styles.iconButton} type="button" aria-label="Search">
                 {icon(searchIcon, "search", styles.navIcon)}
               </button>
-              <button className={styles.iconButton} type="button" aria-label="Shopping bag">
+              <button className={styles.iconButton} type="button" aria-label={`Open cart, ${cart.itemCount} items`} onClick={cart.open}>
                 {icon(bagIcon, "shopping bag", styles.navIcon)}
+                {cart.itemCount > 0 && <span className={styles.bagBadge} aria-hidden="true">{cart.itemCount}</span>}
               </button>
-              <a className={styles.orderButton} href="#order">Order Now</a>
+              <a className={styles.orderButton} href="/product/classic-espresso" onClick={linkTo("/product/classic-espresso")}>Order Now</a>
             </div>
           </motion.header>
 

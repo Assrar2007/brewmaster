@@ -7,6 +7,7 @@ import {
   mobileHeadline,
   mobileSubheadline,
 } from "../animations";
+import { useCart } from "../shop/cart";
 import heroArtwork from "../assets/figma/mobile/four-cup-hero.png";
 import beanIcon from "../assets/figma/mobile/icons/bean.svg";
 import searchIcon from "../assets/figma/mobile/icons/search.svg";
@@ -54,6 +55,7 @@ function icon(src: string, className: string) {
 }
 
 export default function MobileHero() {
+  const cart = useCart();
   const reduceMotion = Boolean(useReducedMotion());
   const { viewportRef, stageStyle } = useScaledCanvas(390, 844);
   return (
@@ -84,7 +86,7 @@ export default function MobileHero() {
             </a>
             <div className={styles.navActions}>
               <button className={styles.iconButton} type="button" aria-label="Search">{icon(searchIcon, styles.navIcon)}</button>
-              <button className={styles.iconButton} type="button" aria-label="Shopping bag">{icon(bagIcon, styles.navIcon)}</button>
+              <button className={styles.iconButton} type="button" aria-label={`Open cart, ${cart.itemCount} items`} onClick={cart.open}>{icon(bagIcon, styles.navIcon)}{cart.itemCount > 0 && <span className={styles.bagBadge} aria-hidden="true">{cart.itemCount}</span>}</button>
               <button className={styles.menuButton} type="button" aria-label="Open menu">{icon(menuIcon, styles.menuIcon)}</button>
             </div>
           </motion.header>
