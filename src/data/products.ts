@@ -3,8 +3,8 @@
  * ------------------------------------------------------------------
  * Verified from the existing site and original artwork:
  *   ids, names, cup labels, headlines, descriptions, tasting notes, palettes, artwork.
- * SAMPLE / PLACEHOLDER (created for the ordering flow, must be confirmed before launch):
- *   format, sizes, prices, SKUs, ingredients, allergens, nutrition, caffeine.
+ * From the Figma "Coffee Vault" design (concept pricing in USD):
+ *   price per cup, cup size, roast / intensity / sweetness, ingredient and allergen lines.
  */
 
 export type FlavorId = "classic-espresso" | "vanilla-latte" | "dark-mocha" | "hazelnut-blend";
@@ -13,8 +13,8 @@ export type ProductOption = {
   id: string;
   label: string;
   detail: string;
-  price: number; // sample
-  sku: string; // sample
+  price: number;
+  sku: string;
 };
 
 export type Product = {
@@ -28,13 +28,12 @@ export type Product = {
   image: string;
   palette: { background: string; deep: string; accent: string; text: string; button: string; buttonText: string };
   options: ProductOption[];
-  details: { ingredients: string; allergens: string; nutrition: string; caffeine: string };
+  profile: { roast: "Dark" | "Medium"; intensity: number; sweetness: number };
+  details: { ingredients: string; allergens: string };
 };
 
-const sizes = (code: string, single: number, four: number, twelve: number): ProductOption[] => [
-  { id: "single", label: "Single cup", detail: "350 ml", price: single, sku: `BM-${code}-01` },
-  { id: "pack-4", label: "4-pack", detail: "4 × 350 ml", price: four, sku: `BM-${code}-04` },
-  { id: "pack-12", label: "12-pack", detail: "12 × 350 ml · best value", price: twelve, sku: `BM-${code}-12` },
+const cup = (code: string, ml: number, price: number): ProductOption[] => [
+  { id: "cup", label: "One crafted cup", detail: `${ml} ml`, price, sku: `BM-${code}` },
 ];
 
 export const products: Product[] = [
@@ -49,12 +48,11 @@ export const products: Product[] = [
     character: "Bold & intense",
     image: "/shop/cups/classic-espresso.webp",
     palette: { background: "#743b28", deep: "#28170f", accent: "#b96c42", text: "#f7ebd8", button: "#f7ebd8", buttonText: "#28170f" },
-    options: sizes("ESP", 4.5, 16, 45),
+    options: cup("ESP", 240, 5),
+    profile: { roast: "Dark", intensity: 5, sweetness: 1 },
     details: {
-      ingredients: "Brewed espresso coffee (water, arabica coffee). (Sample)",
-      allergens: "No major allergens. Produced in a facility that also handles milk and tree nuts. (Sample)",
-      nutrition: "Per 350 ml: 10 kcal, 0 g fat, 0 g sugar. (Sample)",
-      caffeine: "approx. 180 mg per cup (sample)",
+      ingredients: "Coffee and water. Served hot, with a naturally rich crema. No milk added.",
+      allergens: "No milk added.",
     },
   },
   {
@@ -68,12 +66,11 @@ export const products: Product[] = [
     character: "Smooth & creamy",
     image: "/shop/cups/vanilla-latte.webp",
     palette: { background: "#c5995e", deep: "#362014", accent: "#f5dfad", text: "#362014", button: "#362014", buttonText: "#f7ebd8" },
-    options: sizes("VAN", 5, 18, 50),
+    options: cup("VAN", 350, 6),
+    profile: { roast: "Medium", intensity: 2, sweetness: 4 },
     details: {
-      ingredients: "Milk, brewed espresso coffee, cane sugar, natural vanilla flavour. (Sample)",
-      allergens: "Contains milk. (Sample)",
-      nutrition: "Per 350 ml: 190 kcal, 6 g fat, 24 g sugar. (Sample)",
-      caffeine: "approx. 120 mg per cup (sample)",
+      ingredients: "Espresso with silky milk and vanilla.",
+      allergens: "Contains milk.",
     },
   },
   {
@@ -87,12 +84,11 @@ export const products: Product[] = [
     character: "Intense & chocolatey",
     image: "/shop/cups/dark-mocha.webp",
     palette: { background: "#35201b", deep: "#180f0d", accent: "#805039", text: "#f7ebd8", button: "#f7ebd8", buttonText: "#28170f" },
-    options: sizes("MOC", 5, 18, 50),
+    options: cup("MOC", 350, 6.5),
+    profile: { roast: "Dark", intensity: 4, sweetness: 3 },
     details: {
-      ingredients: "Milk, brewed espresso coffee, dark chocolate (cocoa mass, sugar, cocoa butter), cane sugar. (Sample)",
-      allergens: "Contains milk. May contain soy. (Sample)",
-      nutrition: "Per 350 ml: 230 kcal, 8 g fat, 28 g sugar. (Sample)",
-      caffeine: "approx. 140 mg per cup (sample)",
+      ingredients: "Espresso with dark chocolate and milk.",
+      allergens: "Contains milk.",
     },
   },
   {
@@ -106,12 +102,11 @@ export const products: Product[] = [
     character: "Nutty & smooth",
     image: "/shop/cups/hazelnut-blend.webp",
     palette: { background: "#43482a", deep: "#202718", accent: "#86835a", text: "#f7ebd8", button: "#f7ebd8", buttonText: "#28170f" },
-    options: sizes("HAZ", 5, 18, 50),
+    options: cup("HAZ", 350, 6),
+    profile: { roast: "Medium", intensity: 3, sweetness: 3 },
     details: {
-      ingredients: "Milk, brewed espresso coffee, cane sugar, hazelnut paste, caramel. (Sample)",
-      allergens: "Contains milk and tree nuts (hazelnut). (Sample)",
-      nutrition: "Per 350 ml: 210 kcal, 7 g fat, 25 g sugar. (Sample)",
-      caffeine: "approx. 130 mg per cup (sample)",
+      ingredients: "Espresso with toasted hazelnut and caramel.",
+      allergens: "Contains hazelnut.",
     },
   },
 ];

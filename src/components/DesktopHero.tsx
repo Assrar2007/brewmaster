@@ -222,7 +222,7 @@ export default function DesktopHero() {
                 {icon(bagIcon, "shopping bag", styles.navIcon)}
                 {cart.itemCount > 0 && <span className={styles.bagBadge} aria-hidden="true">{cart.itemCount}</span>}
               </button>
-              <a className={styles.orderButton} href="/product/classic-espresso" onClick={linkTo("/product/classic-espresso")}>Order Now</a>
+              <a className={styles.orderButton} href="/vault" onClick={linkTo("/vault")}>Order Now</a>
             </div>
           </motion.header>
 

@@ -54,16 +54,13 @@ export function OrderConfirmation({ id }: { id: string }) {
           <p className={styles.body}>
             <strong>{shipping?.name}</strong> · {shipping?.detail}
             <br />
-            {order.shippingMethod === "pickup"
-              ? store.business.address
-              : [c.address1, c.address2, `${c.city}, ${c.region} ${c.postalCode}`, c.country].filter(Boolean).join(", ")}
+            {[c.address1, c.address2, `${c.city}, ${c.region} ${c.postalCode}`, c.country].filter(Boolean).join(", ")}
             <br />
             Payment: {payment?.name}{order.testMode ? " (test mode)" : ""}
           </p>
           <h2>What happens next</h2>
           <p className={styles.body}>
-            We'll prepare your order and let you know when it's on its way. Questions? Email {store.business.supportEmail} or call{" "}
-            {store.business.supportPhone} and mention order {order.id}.
+            We'll prepare your order and let you know when it's on its way. Questions? Email {store.business.supportEmail} and mention order {order.id}.
           </p>
         </div>
 
@@ -89,9 +86,7 @@ export function PolicyPage({ slug }: { slug: string }) {
         <div className={`${styles.panel} ${styles.policyText}`}>
           {policy.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <p>
-            Contact: {store.business.supportEmail} · {store.business.supportPhone}
-            <br />
-            {store.business.legalName}, {store.business.address}
+            Contact: {store.business.supportEmail}
           </p>
         </div>
       </article>

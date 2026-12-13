@@ -53,7 +53,7 @@ export function ShopHeader() {
       <a className={styles.brand} href="/" onClick={linkTo("/")}>BrewMaster</a>
       <div className={styles.headerActions}>
         <a className={styles.hideSmall} href="/" onClick={linkTo("/")}>Home</a>
-        <a className={styles.hideSmall} href="/product/classic-espresso" onClick={linkTo("/product/classic-espresso")}>Shop</a>
+        <a className={styles.hideSmall} href="/vault" onClick={linkTo("/vault")}>The Coffee Vault</a>
         <button className={styles.bagButton} type="button" onClick={cart.open} aria-label={`Open cart, ${cart.itemCount} items`}>
           Cart <span className={styles.bagCount}>{cart.itemCount}</span>
         </button>

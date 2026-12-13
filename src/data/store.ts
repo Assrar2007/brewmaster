@@ -1,49 +1,38 @@
 /**
- * STORE SETTINGS: SAMPLE / PLACEHOLDER DATA
+ * STORE SETTINGS
  * ------------------------------------------------------------------
- * None of these values came from BrewMaster. They were created so the
- * ordering flow can be built and reviewed. Every value must be confirmed
- * or replaced by the business before the store goes live.
- * While `isSampleData` is true, the shop shows a "preview store" notice.
+ * Prices, delivery and support email come from the Figma "Coffee Vault"
+ * handoff ("Concept pricing in USD ... tax included. Free delivery over $25").
+ * Checkout is "ready-to-submit, not a live payment integration": test mode.
+ * Policy text below is still sample copy (the design only names the pages).
  */
 
 export const store = {
   isSampleData: true,
-  /** Checkout runs in test mode: no payment is taken, nothing is sent anywhere. */
   testMode: true,
 
   currency: "USD",
   locale: "en-US",
 
-  /** Sales tax added at checkout, as a fraction of the subtotal (sample). */
-  taxRate: 0.08,
-  taxLabel: "Estimated tax (8%)",
+  /** Prices include applicable taxes. */
+  taxRate: 0,
+  taxLabel: "Applicable taxes included.",
 
   maxQuantityPerLine: 20,
+  freeDeliveryOver: 25,
 
-  shippingCountries: [
-    { code: "US", name: "United States" },
-    { code: "CA", name: "Canada" },
-  ],
+  shippingCountries: [{ code: "US", name: "United States" }],
 
   shippingMethods: [
-    { id: "standard", name: "Standard delivery", detail: "3–5 business days", price: 5.99, freeOver: 40 },
-    { id: "express", name: "Express delivery", detail: "1–2 business days", price: 12.99, freeOver: null },
-    { id: "pickup", name: "Collect from the BrewMaster café", detail: "Ready in 2 hours", price: 0, freeOver: null },
+    { id: "standard", name: "Standard delivery", detail: "Tomorrow · 9 am–12 pm", price: 4, freeOver: 25 },
+    { id: "priority", name: "Priority delivery", detail: "Today · 60–90 minutes", price: 8, freeOver: null },
   ],
 
-  /** Shown as choices at checkout; in test mode none of them collect payment details. */
-  paymentMethods: [
-    { id: "card", name: "Credit or debit card" },
-    { id: "wallet", name: "Apple Pay / Google Pay" },
-    { id: "cod", name: "Pay on delivery" },
-  ],
+  paymentMethods: [{ id: "card", name: "Credit or debit card" }],
 
   business: {
-    legalName: "BrewMaster Coffee Co. (sample)",
-    supportEmail: "hello@brewmaster.example",
-    supportPhone: "+1 (555) 010-2024",
-    address: "100 Roastery Lane, Portland, OR 97201, USA (sample)",
+    legalName: "BrewMaster",
+    supportEmail: "care@brewmaster.coffee",
   },
 } as const;
 
@@ -66,10 +55,10 @@ export const policies = [
     slug: "shipping",
     title: "Shipping & delivery",
     body: [
-      "We currently deliver to the United States and Canada.",
-      "Standard delivery takes 3–5 business days and is free on orders of $40 or more; otherwise it costs $5.99. Express delivery takes 1–2 business days and costs $12.99.",
-      "You can also collect your order from the BrewMaster café, usually ready within 2 hours.",
-      "Orders placed before 2 pm on a business day are dispatched the same day.",
+      "We currently deliver within the United States.",
+      "Standard delivery arrives tomorrow between 9 am and 12 pm and costs $4.00, or is free on orders over $25.",
+      "Priority delivery arrives today within 60–90 minutes and costs $8.00.",
+      "Every cup is crafted to order. Prices include applicable taxes.",
     ],
   },
   {
@@ -85,7 +74,7 @@ export const policies = [
     slug: "terms",
     title: "Terms of sale",
     body: [
-      "By placing an order you agree to these terms. Prices include the product only; delivery and tax are shown at checkout before you confirm.",
+      "By placing an order you agree to these terms. Prices include applicable taxes; delivery is shown at checkout before you confirm.",
       "We may cancel an order if a product becomes unavailable or a pricing error occurs; if so we'll let you know and refund any payment in full.",
       "Products are intended for adults. Each product contains caffeine.",
     ],
