@@ -662,6 +662,14 @@ export default function CoffeeMultiverse() {
             <img src={getSharedAsset(device, "arrow-up-right.svg")} alt="" aria-hidden="true" />
           </a>
 
+          <a
+            className={styles.labLink}
+            href={`/brew-lab?world=${activeFlavor.id}`}
+            onClick={linkTo(`/brew-lab?world=${activeFlavor.id}`)}
+          >
+            {desktop ? "Make it yours in the Brew Lab →" : "Brew Lab →"}
+          </a>
+
           {desktop && (
             <AnimatePresence mode="wait" initial={false}>
               <motion.div

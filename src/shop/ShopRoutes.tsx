@@ -5,7 +5,7 @@ import ProductPage from "./ProductPage";
 import type { Route } from "./router";
 
 /** Every non-home page. Loaded on demand so the landing page bundle stays the same size. */
-export default function ShopRoutes({ route }: { route: Exclude<Route, { name: "home" }> }) {
+export default function ShopRoutes({ route }: { route: Exclude<Route, { name: "home" } | { name: "lab" }> }) {
   switch (route.name) {
     case "product": {
       const product = getProduct(route.id);

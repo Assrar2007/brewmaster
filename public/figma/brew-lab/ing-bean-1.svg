@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="660" height="580" viewBox="0 0 660 580" fill="none">
+<g id="Laboratory stage">
+<g id="Ingredients">
+<g id="Coffee bean ingredient" clip-path="url(#clip0_48_15667)">
+<g id="Ingredient body">
+<use xlink:href="#stroke4_48_15667" fill="url(#paint2_linear_48_15667)" />
+<mask id="stroke5_48_15667" fill="white">
+<use xlink:href="#stroke4_48_15667" />
+</mask>
+<path d="M156.565 205.688C162.315 217.478 159.331 230.764 149.9 235.364C140.468 239.964 128.161 234.136 122.411 222.346C116.661 210.557 119.646 197.271 129.077 192.671C138.509 188.071 150.815 193.899 156.565 205.688Z" stroke-width="2" stroke="#D5A368" stroke-opacity="0.333333" mask="url(#stroke5_48_15667)" />
+</g>
+<path id="Ingredient seam" d="M137.075 194.333C136.224 211.66 150.413 208.967 146.219 232.152" stroke-width="2" stroke="#140A05" />
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_48_15667" x="95" y="470" width="474" height="101" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feGaussianBlur stdDeviation="11" result="effect1_foregroundBlur_48_15667" />
+</filter>
+<radialGradient id="paint0_radial_48_15667" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 280) scale(269 240)">
+<stop stop-color="#9B551C" stop-opacity="0.376471" />
+<stop offset="0.65" stop-color="#5E2D14" stop-opacity="0.121569" />
+<stop offset="1" stop-color="#0B0806" stop-opacity="0" />
+</radialGradient>
+<linearGradient id="paint1_linear_48_15667" x1="117" y1="514.8" x2="547" y2="514.8" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1A0F0A" />
+<stop offset="0.5" stop-color="#50301B" stop-opacity="0.333333" />
+<stop offset="1" stop-color="#1A0F0A" />
+</linearGradient>
+<linearGradient id="paint2_linear_48_15667" x1="120.329" y1="218.077" x2="154.483" y2="201.419" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1E0D06" />
+<stop offset="0.5" stop-color="#98532A" />
+<stop offset="1" stop-color="#34170B" />
+</linearGradient>
+<linearGradient id="paint3_linear_48_15667" x1="470.906" y1="372.753" x2="490.411" y2="384.941" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1E0D06" />
+<stop offset="0.5" stop-color="#98532A" />
+<stop offset="1" stop-color="#34170B" />
+</linearGradient>
+<linearGradient id="paint4_linear_48_15667" x1="226.458" y1="275.386" x2="465.874" y2="258.644" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F7EBD8" stop-opacity="0.168627" />
+<stop offset="0.5" stop-color="white" stop-opacity="0.0196078" />
+<stop offset="1" stop-color="#E7BA7E" stop-opacity="0.145098" />
+</linearGradient>
+<linearGradient id="paint5_linear_48_15667" x1="242.105" y1="384.46" x2="455.584" y2="369.532" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3B1B0D" />
+<stop offset="0.5" stop-color="#35170B" />
+<stop offset="1" stop-color="#61361C" />
+</linearGradient>
+<linearGradient id="paint6_linear_48_15667" x1="239.329" y1="344.757" x2="452.808" y2="329.829" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8C4D22" />
+<stop offset="0.5" stop-color="#BC8545" />
+<stop offset="1" stop-color="#A46931" />
+</linearGradient>
+<clipPath id="clip0_48_15667">
+<rect width="38" height="49.4" fill="white" transform="translate(112 201) rotate(-26)" />
+</clipPath>
+<path id="stroke4_48_15667" d="M156.565 205.688C162.315 217.478 159.331 230.764 149.9 235.364C140.468 239.964 128.161 234.136 122.411 222.346C116.661 210.557 119.646 197.271 129.077 192.671C138.509 188.071 150.815 193.899 156.565 205.688Z" />
+<clipPath id="clip1_48_15667">
+<rect width="23" height="29.9" fill="white" transform="translate(477 363) rotate(32)" />
+</clipPath>
+<path id="stroke6_48_15667" d="M488.888 387.379C484.68 394.112 476.904 396.841 471.517 393.475C466.131 390.11 465.175 381.923 469.382 375.191C473.589 368.458 481.366 365.728 486.753 369.094C492.139 372.46 493.095 380.646 488.888 387.379Z" />
+<clipPath id="clip2_48_15667">
+<rect width="240" height="344" fill="white" transform="translate(211 126) rotate(-4)" />
+</clipPath>
+<path id="stroke8_48_15667" d="M217.77 151.139C296.362 128.201 376.167 122.62 457.186 134.397L451.095 436.231C451.018 455.075 420.841 467.302 360.564 472.912C300.092 475.745 268.507 467.837 265.808 449.188L217.77 151.139Z" />
+<clipPath id="clip3_48_15667">
+<rect width="214" height="125" fill="white" transform="translate(238.269 329.594) rotate(-4)" />
+</clipPath>
+<path id="stroke10_48_15667" d="M453.073 333.62C453.805 344.087 406.609 355.915 347.659 360.037C288.708 364.16 240.326 359.015 239.594 348.548C238.862 338.08 286.057 326.252 345.008 322.13C403.958 318.008 452.341 323.152 453.073 333.62Z" />
+<clipPath id="clip4_48_15667">
+<rect width="180" height="44" fill="white" transform="translate(254.739 321.425) rotate(-4)" />
+</clipPath>
+</defs>
+</svg>

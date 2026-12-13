@@ -11,6 +11,7 @@ import styles from "./App.module.css";
 
 // Shop pages load only when visited, so the landing experience stays as light as before.
 const ShopRoutes = lazy(() => import("./shop/ShopRoutes"));
+const BrewLab = lazy(() => import("./components/BrewLab"));
 
 function Landing() {
   return (
@@ -30,6 +31,10 @@ export default function App() {
     <CartProvider>
       {route.name === "home" ? (
         <Landing />
+      ) : route.name === "lab" ? (
+        <Suspense fallback={<div style={{ minHeight: "100svh", background: "#0b0806" }} />}>
+          <BrewLab />
+        </Suspense>
       ) : (
         <Suspense fallback={<div style={{ minHeight: "100svh", background: "#28170f" }} />}>
           <ShopRoutes route={route} />

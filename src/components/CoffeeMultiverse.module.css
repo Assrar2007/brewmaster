@@ -858,3 +858,23 @@
 /* Trimmed copy: one short line under the headline, one notes line under the name. */
 .worldIdentity .worldWho { color: #c3af98; font-size: 12px; }
 .tastingLine { font-size: 11px; line-height: 1.6; opacity: 0.85; }
+
+/* Hand-off into Section 5 */
+.labLink {
+  position: absolute;
+  z-index: 10;
+  top: 728px;
+  left: 300px;
+  color: #f1cb83;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(241, 203, 131, 0.4);
+  padding-bottom: 2px;
+}
+.labLink:hover { border-color: #f1cb83; }
+.labLink:focus-visible { outline: 2px solid #d5a368; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .labLink { top: 672px; left: 268px; font-size: 12px; }
+  .exploreButton { left: 40px; }
+}
