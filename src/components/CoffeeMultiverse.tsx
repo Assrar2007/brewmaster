@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useScaledCanvas } from "../hooks/useScaledCanvas";
 import { useAutoAdvance, useInView } from "../hooks/useAutoAdvance";
+import { linkTo } from "../shop/router";
 import BreathingWorlds from "./BreathingWorlds";
 import styles from "./CoffeeMultiverse.module.css";
 
@@ -29,6 +30,10 @@ type Flavor = {
   headline: string;
   description: string;
   tastingNotes: string[];
+  /** DRAFT copy (sensory preference and ritual only, no claims), pending approval. */
+  whoLoves: string;
+  whoShort: string;
+  ritual: string;
   desktopCup: CupFrame;
   mobileCup: CupFrame;
 };
@@ -41,6 +46,9 @@ const flavors: Flavor[] = [
     headline: "Where intensity begins.",
     description: "Roasted mountains. Rivers of caramel. An infinite horizon of velvet crema.",
     tastingNotes: ["Dark roast · Roasted almond", "Velvet crema"],
+    whoLoves: "Anyone who loves a strong, unhurried coffee character and a ritual with focus.",
+    whoShort: "For lovers of a bold, focused cup.",
+    ritual: "The first quiet minutes of the day, before anything else begins.",
     desktopCup: {
       x: 587.78,
       y: 322.16,
@@ -75,6 +83,9 @@ const flavors: Flavor[] = [
     headline: "A softer kind of infinity.",
     description: "Vanilla-cloud archipelagos, silk-milk rivers and golden horizons. The gentlest escape.",
     tastingNotes: ["Vanilla bean · Silky milk", "Golden sweetness"],
+    whoLoves: "Those drawn to soft, comforting flavours with a gentle, golden sweetness.",
+    whoShort: "For fans of soft, gentle sweetness.",
+    ritual: "A slow afternoon pause, wrapped up and in no hurry at all.",
     desktopCup: {
       x: 604.67,
       y: 315.9,
@@ -109,6 +120,9 @@ const flavors: Flavor[] = [
     headline: "Surrender to the dark.",
     description: "Cocoa monoliths orbit a molten heart. A dark, decadent world with a satin soul.",
     tastingNotes: ["Dark cocoa · Rich espresso", "Satin finish"],
+    whoLoves: "Anyone who likes their coffee deep, rich and a little indulgent.",
+    whoShort: "For those who love a rich, indulgent cup.",
+    ritual: "The after-dinner moment that feels like dessert.",
     desktopCup: {
       x: 564.84,
       y: 336,
@@ -143,6 +157,9 @@ const flavors: Flavor[] = [
     headline: "A world, wonderfully wild.",
     description: "Toasted hazelnut moons. Velvet-green groves. A golden caramel river that never ends.",
     tastingNotes: ["Toasted hazelnut · Caramel", "Mellow roast"],
+    whoLoves: "Those who prefer a rounded, mellow cup with a warm and nutty glow.",
+    whoShort: "For lovers of warm, mellow, nutty notes.",
+    ritual: "A cosy evening, a good book and nowhere to be.",
     desktopCup: {
       x: 595.2,
       y: 322.94,
@@ -238,7 +255,13 @@ function CupArtwork({
       style={{ left: cup.x, top: cup.y, width: cup.width, height: cup.height }}
       aria-hidden="true"
     >
-      <div className={styles.cupAngle} style={{ transform: `rotate(${cup.rotation}deg)` }}>
+      <motion.div
+        className={styles.cupAngle}
+        style={{ rotate: cup.rotation }}
+        initial={reducedMotion ? false : { scale: 1.45, rotate: cup.rotation - 7 }}
+        animate={{ scale: 1, rotate: cup.rotation }}
+        transition={reducedMotion ? { duration: 0 } : { delay: 0.55, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+      >
         <motion.div
           className={styles.cupFloat}
           animate={reducedMotion ? { y: 0, rotate: 0, scale: 1 } : { y: [0, -16, 0], rotate: [0.6, -1.2, 0.6], scale: [1, 1.035, 1] }}
@@ -252,7 +275,44 @@ function CupArtwork({
             <div className={styles.cupImage} style={cupImageStyle} />
           </div>
         </motion.div>
-      </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Figma "Portal transition study": bring the cup forward while the atmosphere darkens,
+ * open the coffee surface into concentric rings, then reveal the next world.
+ */
+function PortalBurst({ device }: { device: Device }) {
+  const desktop = device === "desktop";
+  const lid = desktop ? { x: 728, y: 352, width: 520 } : { x: 199, y: 334, width: 300 };
+  const height = lid.width * (196 / 390);
+  return (
+    <div className={styles.portalBurst} aria-hidden="true">
+      <motion.div
+        className={styles.portalDarken}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: [0, 0.62, 0.62, 0] }}
+        transition={{ duration: 1.7, times: [0, 0.28, 0.6, 1], ease: "easeInOut" }}
+      />
+      <motion.img
+        className={styles.portalSurface}
+        src="/figma/coffee-multiverse/shared/portal-surface.svg"
+        alt=""
+        draggable={false}
+        style={{ left: lid.x - lid.width / 2, top: lid.y - height / 2, width: lid.width, height }}
+        initial={{ opacity: 0, scale: 0.15, rotate: -12 }}
+        animate={{ opacity: [0, 1, 1, 0], scale: [0.15, 1, 1.6, 4.2], rotate: [-12, 0, 6, 10] }}
+        transition={{ duration: 1.6, times: [0, 0.35, 0.58, 1], ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.div
+        className={styles.portalBloom}
+        style={{ left: lid.x - lid.width, top: lid.y - lid.width, width: lid.width * 2, height: lid.width * 2 }}
+        initial={{ opacity: 0, scale: 0.2 }}
+        animate={{ opacity: [0, 0.85, 0], scale: [0.2, 1.1, 2.4] }}
+        transition={{ duration: 1.5, delay: 0.25, times: [0, 0.45, 1], ease: "easeOut" }}
+      />
     </div>
   );
 }
@@ -279,10 +339,15 @@ function FlavorScene({
     <motion.div
       key={`${device}-${flavor.id}-scene`}
       className={styles.sceneLayers}
-      initial={reducedMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: reducedMotion ? 0 : 0.45, ease: "easeOut" }}
+      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.86 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={
+        reducedMotion
+          ? { opacity: 0, transition: { duration: 0.4 } }
+          : { opacity: 0, scale: 1.12, transition: { duration: 0.6, ease: [0.4, 0, 0.6, 1] } }
+      }
+      transition={reducedMotion ? { duration: 0.4 } : { delay: 0.5, duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+      style={{ transformOrigin: device === "desktop" ? "50.5% 42%" : "51% 40%" }}
       aria-hidden="true"
     >
       <BreathingWorlds flavorId={flavor.id} box={world} reducedMotion={reducedMotion} />
@@ -355,11 +420,120 @@ function FlavorScene({
   );
 }
 
+type FinderQuestion = { prompt: string; answers: Array<{ label: string; scores: Partial<Record<FlavorId, number>> }> };
+
+// Taste-preference questions only: each answer nudges toward the worlds that match it.
+const finderQuestions: FinderQuestion[] = [
+  {
+    prompt: "How do you like your coffee to feel?",
+    answers: [
+      { label: "Bold and direct", scores: { "classic-espresso": 2, "dark-mocha": 1 } },
+      { label: "Soft and smooth", scores: { "vanilla-latte": 2, "hazelnut-blend": 1 } },
+    ],
+  },
+  {
+    prompt: "How much sweetness?",
+    answers: [
+      { label: "None, just coffee", scores: { "classic-espresso": 2 } },
+      { label: "A gentle touch", scores: { "hazelnut-blend": 2, "vanilla-latte": 1 } },
+      { label: "Bring on dessert", scores: { "dark-mocha": 2, "vanilla-latte": 1 } },
+    ],
+  },
+  {
+    prompt: "Which note draws you in?",
+    answers: [
+      { label: "Roasted almond", scores: { "classic-espresso": 2 } },
+      { label: "Vanilla bean", scores: { "vanilla-latte": 2 } },
+      { label: "Dark cocoa", scores: { "dark-mocha": 2 } },
+      { label: "Toasted hazelnut", scores: { "hazelnut-blend": 2 } },
+    ],
+  },
+];
+
+function FlavourFinder({ onChoose, onClose, reducedMotion }: { onChoose: (id: FlavorId) => void; onClose: () => void; reducedMotion: boolean }) {
+  const [step, setStep] = useState(0);
+  const [scores, setScores] = useState<Record<FlavorId, number>>({
+    "classic-espresso": 0,
+    "vanilla-latte": 0,
+    "dark-mocha": 0,
+    "hazelnut-blend": 0,
+  });
+  const panelRef = useRef<HTMLDivElement>(null);
+  const done = step >= finderQuestions.length;
+  const match = flavors.reduce((best, flavor) => (scores[flavor.id] > scores[best.id] ? flavor : best), flavors[0]);
+
+  useEffect(() => {
+    panelRef.current?.querySelector<HTMLButtonElement>("button[data-autofocus]")?.focus();
+  }, [step]);
+
+  useEffect(() => {
+    const onKey = (event: globalThis.KeyboardEvent) => event.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const answer = (answerScores: Partial<Record<FlavorId, number>>) => {
+    setScores((current) => {
+      const next = { ...current };
+      for (const [id, value] of Object.entries(answerScores)) next[id as FlavorId] += value ?? 0;
+      return next;
+    });
+    setStep((current) => current + 1);
+  };
+
+  return (
+    <motion.div
+      ref={panelRef}
+      className={styles.finder}
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="finder-title"
+      initial={{ opacity: 0, y: reducedMotion ? 0 : 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: reducedMotion ? 0 : 10, transition: { duration: 0.2 } }}
+      transition={{ duration: reducedMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className={styles.finderTop}>
+        <p className={styles.finderEyebrow} id="finder-title">
+          FIND YOUR FLAVOUR WORLD {done ? "" : `· ${step + 1} / ${finderQuestions.length}`}
+        </p>
+        <button type="button" className={styles.finderClose} onClick={onClose} aria-label="Close flavour finder">×</button>
+      </div>
+      {!done ? (
+        <>
+          <h3 className={styles.finderPrompt}>{finderQuestions[step].prompt}</h3>
+          <div className={styles.finderAnswers}>
+            {finderQuestions[step].answers.map((item, index) => (
+              <button key={item.label} type="button" data-autofocus={index === 0 ? "" : undefined} onClick={() => answer(item.scores)}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <h3 className={styles.finderPrompt}>Your world might be {match.name}.</h3>
+          <p className={styles.finderText}>{match.whoLoves}</p>
+          <div className={styles.finderAnswers}>
+            <button type="button" data-autofocus="" className={styles.finderPrimary} onClick={() => onChoose(match.id)}>
+              Enter the {match.name} world
+            </button>
+            <button type="button" onClick={onClose}>Explore all four</button>
+          </div>
+        </>
+      )}
+    </motion.div>
+  );
+}
+
 export default function CoffeeMultiverse() {
   const desktop = useDesktopCanvas();
   const device: Device = desktop ? "desktop" : "mobile";
   const reducedMotion = Boolean(useReducedMotion());
   const [activeId, setActiveId] = useState<FlavorId>("classic-espresso");
+  const [burst, setBurst] = useState(0);
+  const [userPicked, setUserPicked] = useState(false);
+  const [finderOpen, setFinderOpen] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, 0.6);
@@ -376,14 +550,26 @@ export default function CoffeeMultiverse() {
   };
   const fadeTransition = reducedMotion ? { duration: 0 } : { duration: 0.32, ease: "easeOut" as const };
 
-  const selectFlavor = (index: number, focus = false) => {
+  const goTo = (id: FlavorId) => {
+    if (id === activeId) return;
+    setActiveId(id);
+    setBurst((count) => count + 1);
+  };
+
+  const selectFlavor = (index: number, focus = false, manual = true) => {
     const next = (index + flavors.length) % flavors.length;
-    setActiveId(flavors[next].id);
+    if (manual) setUserPicked(true);
+    goTo(flavors[next].id);
     if (focus) requestAnimationFrame(() => tabRefs.current[next]?.focus());
   };
 
-  // Slideshow: drift to the next world after giving the visitor time to look around.
-  useAutoAdvance(() => selectFlavor(flavors.indexOf(activeFlavor) + 1), 7000, inView, activeId);
+  // Slideshow until the visitor takes over: once they choose a world, it stays theirs.
+  useAutoAdvance(
+    () => selectFlavor(flavors.indexOf(activeFlavor) + 1, false, false),
+    7000,
+    inView && !userPicked && !finderOpen,
+    activeId,
+  );
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null;
@@ -423,21 +609,29 @@ export default function CoffeeMultiverse() {
           <AnimatePresence mode="sync">
             <FlavorScene key={`${device}-${activeFlavor.id}-scene`} device={device} flavor={activeFlavor} reducedMotion={reducedMotion} />
           </AnimatePresence>
+          {!reducedMotion && burst > 0 && <PortalBurst key={burst} device={device} />}
           <header className={styles.identity}>
             <span className={styles.brand}>BrewMaster</span>
-            <span className={styles.sectionName}>04 {desktop ? "—" : "/"} BEYOND THE BREW</span>
+            <span className={styles.identityRight}>
+              <a className={styles.backLink} href="#the-art-of-brewing">↑ {desktop ? "Back to the brew" : "The brew"}</a>
+              <span className={styles.sectionName}>04 {desktop ? "—" : "/"} BEYOND THE BREW</span>
+            </span>
           </header>
 
           <div className={styles.introduction}>
-            <p className={styles.introEyebrow}>FOUR WORLDS. ONE EXTRAORDINARY RITUAL.</p>
             {desktop ? (
               <h1 className={styles.breathingTitle}>The Coffee Multiverse</h1>
             ) : (
               <h1><span>The Coffee</span><span>Multiverse</span></h1>
             )}
-            <p className={styles.introDescription}>
-              Step beyond the familiar. Drift through extraordinary worlds of flavour, each one born from a single cup.
-            </p>
+            <button
+              type="button"
+              className={styles.finderTrigger}
+              onClick={() => setFinderOpen(true)}
+              aria-expanded={finderOpen}
+            >
+              ✦ Find your flavour world
+            </button>
           </div>
 
           <AnimatePresence mode="wait" initial={false}>
@@ -455,12 +649,16 @@ export default function CoffeeMultiverse() {
                 {String(flavors.indexOf(activeFlavor) + 1).padStart(2, "0")} / {activeFlavor.eyebrow}
               </p>
               <h2>{activeFlavor.headline}</h2>
-              {desktop && <p className={styles.worldDescription}>{activeFlavor.description}</p>}
+              <p className={styles.worldWho}>{activeFlavor.whoShort}</p>
             </motion.div>
           </AnimatePresence>
 
-          <a className={`${styles.exploreButton} ${styles.breathingButton}`} href="#multiverse-selector">
-            <span>Explore the Worlds</span>
+          <a
+            className={`${styles.exploreButton} ${styles.breathingButton}`}
+            href={`/product/${activeFlavor.id}`}
+            onClick={linkTo(`/product/${activeFlavor.id}`)}
+          >
+            <span>Order {activeFlavor.id === "classic-espresso" ? "Espresso" : activeFlavor.name}</span>
             <img src={getSharedAsset(device, "arrow-up-right.svg")} alt="" aria-hidden="true" />
           </a>
 
@@ -476,11 +674,8 @@ export default function CoffeeMultiverse() {
                 aria-live="polite"
                 aria-atomic="true"
               >
-                <p className={styles.tastingLabel}>THE CONSTELLATION</p>
-                <div>
-                  {activeFlavor.tastingNotes.map((note) => <p key={note}>{note}</p>)}
-                </div>
                 <p className={styles.tastingName}>{activeFlavor.name}</p>
+                <p className={styles.tastingLine}>{activeFlavor.tastingNotes.join(" · ")}</p>
               </motion.div>
             </AnimatePresence>
           )}
@@ -522,8 +717,22 @@ export default function CoffeeMultiverse() {
             </div>
           </div>
 
+          <AnimatePresence>
+            {finderOpen && (
+              <FlavourFinder
+                reducedMotion={reducedMotion}
+                onClose={() => setFinderOpen(false)}
+                onChoose={(id) => {
+                  setFinderOpen(false);
+                  setUserPicked(true);
+                  goTo(id);
+                }}
+              />
+            )}
+          </AnimatePresence>
+
           <span id="multiverse-world-copy" className={styles.screenReaderCopy}>
-            {activeFlavor.name}. {activeFlavor.headline} {activeFlavor.description} Tasting notes: {activeFlavor.tastingNotes.join(", ")}.
+            {activeFlavor.name}. {activeFlavor.headline} {activeFlavor.description} Who loves this world: {activeFlavor.whoLoves} Your moment: {activeFlavor.ritual} Tasting notes: {activeFlavor.tastingNotes.join(", ")}.
           </span>
         </div>
       </div>

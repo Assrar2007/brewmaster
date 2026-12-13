@@ -685,3 +685,176 @@
   will-change: transform;
   pointer-events: none;
 }
+
+/* ---------- Phase 4 rework: portal transition (Figma "Portal transition study") ---------- */
+.portalBurst {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.portalDarken {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 50.5% 40%, rgba(11, 8, 6, 0.35), #0b0806 70%);
+}
+.portalSurface {
+  position: absolute;
+  display: block;
+  max-width: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.portalBloom {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(241, 203, 131, 0.55), rgba(213, 163, 104, 0.18) 38%, transparent 68%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* ---------- who loves this world / your moment ---------- */
+.worldProfile {
+  position: absolute;
+  z-index: 10;
+  top: 452px;
+  left: 1142px;
+  display: flex;
+  width: 234px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  color: #c3af98;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: right;
+  text-shadow: 0 1px 12px rgba(11, 8, 6, 0.85);
+}
+/* Soft fade behind the copy so it stays readable over the busy worlds. */
+.worldProfile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -26px -40px -22px -70px;
+  border-radius: 40px;
+  background: radial-gradient(ellipse at 70% 50%, rgba(11, 8, 6, 0.82), rgba(11, 8, 6, 0.55) 55%, transparent 78%);
+  filter: blur(6px);
+}
+.worldProfile p { margin: 0; }
+.worldProfile .tastingLabel:not(:first-child) { margin-top: 8px; }
+.ritual {
+  color: #f7ebd8;
+  font-family: var(--bm-serif);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.3;
+}
+.worldWho {
+  margin: 2px 0 0;
+  color: #c3af98;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---------- back to the brew ---------- */
+.identityRight {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.backLink {
+  color: #f7ebd8;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.backLink:hover { opacity: 1; }
+.backLink:focus-visible,
+.finderTrigger:focus-visible,
+.finder button:focus-visible {
+  outline: 2px solid #d5a368;
+  outline-offset: 3px;
+}
+
+/* ---------- find your flavour world ---------- */
+.finderTrigger {
+  margin-top: 6px;
+  padding: 8px 16px;
+  border: 1px solid rgba(213, 163, 104, 0.55);
+  border-radius: 999px;
+  background: rgba(11, 8, 6, 0.35);
+  color: #f1cb83;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(6px);
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.finderTrigger:hover { border-color: #f1cb83; background: rgba(54, 32, 20, 0.6); }
+
+.finder {
+  position: absolute;
+  z-index: 30;
+  /* Sits in the open space on the left so the cup and worlds stay visible. */
+  top: 262px;
+  left: 64px;
+  width: 400px;
+  padding: 22px 24px 24px;
+  border: 1px solid rgba(213, 163, 104, 0.4);
+  border-radius: 14px;
+  background: rgba(20, 12, 8, 0.86);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  color: #f7ebd8;
+  backdrop-filter: blur(14px);
+}
+.finderTop { display: flex; align-items: center; justify-content: space-between; }
+.finderEyebrow { margin: 0; color: #d5a368; font-size: 9px; letter-spacing: 0.18em; }
+.finderClose {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(247, 235, 216, 0.1);
+  color: inherit;
+  cursor: pointer;
+  font-size: 16px;
+}
+.finderPrompt {
+  margin: 14px 0 16px;
+  font-family: var(--bm-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.finderText { margin: -6px 0 16px; color: #c3af98; font-size: 13px; line-height: 1.6; }
+.finderAnswers { display: flex; flex-wrap: wrap; gap: 10px; }
+.finderAnswers button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(247, 235, 216, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.finderAnswers button:hover { border-color: #f7ebd8; background: rgba(247, 235, 216, 0.08); }
+.finderAnswers .finderPrimary { border-color: transparent; background: #f7ebd8; color: #362014; font-weight: 500; }
+.finderAnswers .finderPrimary:hover { background: #fff3df; }
+
+@media (max-width: 767px) {
+  .identityRight { gap: 14px; }
+  .backLink { font-size: 10px; }
+  .finderTrigger { margin-top: 2px; font-size: 11px; }
+  .finder { top: 250px; left: 24px; width: 342px; padding: 18px; }
+  .finderPrompt { font-size: 25px; }
+  .exploreButton { top: 656px; }
+  .selector { top: 720px; }
+}
+
+/* Trimmed copy: one short line under the headline, one notes line under the name. */
+.worldIdentity .worldWho { color: #c3af98; font-size: 12px; }
+.tastingLine { font-size: 11px; line-height: 1.6; opacity: 0.85; }
