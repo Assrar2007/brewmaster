@@ -4,6 +4,7 @@ import type { Product } from "../data/products";
 import { useCart } from "./cart";
 import { linkTo } from "./router";
 import styles from "./shop.module.css";
+import { PreviewNotice, VaultFooter, VaultHeader } from "./VaultChrome";
 
 export function paletteStyle(product: Product): CSSProperties {
   const p = product.palette;
@@ -82,10 +83,10 @@ export function ShopFooter() {
 export function ShopPage({ children, style, light = false }: { children: ReactNode; style?: CSSProperties; light?: boolean }) {
   return (
     <div className={`${styles.page} ${light ? styles.light : ""}`} style={style}>
-      <SampleNotice />
-      <ShopHeader />
+      <VaultHeader />
+      <PreviewNotice />
       <main className={styles.main}>{children}</main>
-      <ShopFooter />
+      <VaultFooter slim />
     </div>
   );
 }

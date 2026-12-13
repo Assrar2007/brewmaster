@@ -1,0 +1,27 @@
+.sheet {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 40px;
+  background: #0d0907;
+  color: #f7ebd8;
+}
+.top { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+.brand { font-family: var(--bm-serif); font-size: 25px; }
+.close { width: 44px; height: 44px; border: 0; background: none; color: #f7ebd8; cursor: pointer; font-size: 28px; }
+.sheet nav { display: grid; margin-top: 40px; }
+.primary {
+  display: grid;
+  gap: 6px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(213, 163, 104, 0.2);
+  color: #f7ebd8;
+  font-family: var(--bm-serif);
+  font-size: 36px;
+  text-decoration: none;
+}
+.primary span { color: #d5a368; font-family: var(--bm-sans); font-size: 12px; }
+.secondary { padding: 16px 0 0; color: #c3af98; font-size: 15px; text-decoration: none; }
+.sheet a:focus-visible, .close:focus-visible { outline: 2px solid #d5a368; outline-offset: 3px; }

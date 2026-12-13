@@ -210,7 +210,7 @@ export default function DesktopHero() {
             <nav className={styles.menu} aria-label="Primary navigation">
               <a className={styles.activeLink} href="#home">Home</a>
               <a href="#flavours">Flavours</a>
-              <a href="#collections">Collections</a>
+              <a href="/vault" onClick={linkTo("/vault")}>Collections</a>
               <a href="#about">About</a>
               <a href="#contact">Contact</a>
             </nav>

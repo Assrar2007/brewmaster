@@ -12,15 +12,22 @@
   transition: background 600ms ease;
 }
 
+/* Dark Vault palette for confirmation, policy and not-found pages. */
 .light {
-  --bg: #f6ebd9;
-  --deep: #ead8bc;
-  --accent: #874526;
-  --ink: #362014;
-  --btn: #874526;
-  --btn-ink: #f7ebd8;
-  background: linear-gradient(180deg, #f6ebd9, #f1e2c8);
+  --bg: #0d0907;
+  --deep: #0d0907;
+  --accent: #d5a368;
+  --ink: #f7ebd8;
+  --btn: #d5a368;
+  --btn-ink: #28170f;
+  background: #0d0907;
 }
+.light .panel { border-color: rgba(213, 163, 104, 0.3); background: #231910; color: #f7ebd8; }
+.light .line { border-bottom-color: rgba(247, 235, 216, 0.12); }
+.light .lineThumb { background: #3a2a1d !important; }
+.light .confirmMark { background: #d5a368; color: #28170f; }
+.light .body, .light .policyText p { color: #d9c7b0; }
+.light .primaryButton { border-radius: 2px; font-weight: 600; }
 
 .header {
   position: sticky;
