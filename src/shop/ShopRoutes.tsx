@@ -5,7 +5,7 @@ import CoffeeVault from "./CoffeeVault";
 import type { Route } from "./router";
 
 /** Every non-home page. Loaded on demand so the landing page bundle stays the same size. */
-export default function ShopRoutes({ route }: { route: Exclude<Route, { name: "home" } | { name: "lab" }> }) {
+export default function ShopRoutes({ route }: { route: Exclude<Route, { name: "home" } | { name: "lab" } | { name: "story" }> }) {
   switch (route.name) {
     case "product": {
       const product = getProduct(route.id);

@@ -211,7 +211,7 @@ export default function DesktopHero() {
               <a className={styles.activeLink} href="#home">Home</a>
               <a href="#flavours">Flavours</a>
               <a href="/vault" onClick={linkTo("/vault")}>Collections</a>
-              <a href="#about">About</a>
+              <a href="/story" onClick={linkTo("/story")}>About</a>
               <a href="#contact">Contact</a>
             </nav>
             <div className={styles.navActions}>
@@ -251,7 +251,7 @@ export default function DesktopHero() {
               <span>Explore Coffee</span>{icon(primaryArrow, "explore coffee", styles.arrowIcon)}
             </motion.a>
             <motion.a
-              href="#about"
+              href="/story" onClick={linkTo("/story")}
               className={styles.secondaryAction}
               initial={reduceMotion ? { opacity: 1, y: 0 } : desktopEntrances.secondary.initial}
               animate={reduceMotion ? { opacity: 1, y: 0 } : desktopEntrances.secondary.animate}

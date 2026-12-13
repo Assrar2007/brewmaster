@@ -8,6 +8,7 @@ import {
   mobileSubheadline,
 } from "../animations";
 import { useCart } from "../shop/cart";
+import { linkTo } from "../shop/router";
 import MobileMenu from "./MobileMenu";
 import { useState } from "react";
 import heroArtwork from "../assets/figma/mobile/four-cup-hero.png";
@@ -121,7 +122,7 @@ export default function MobileHero() {
             </motion.a>
             <motion.a
               className={styles.secondaryAction}
-              href="#about"
+              href="/story" onClick={linkTo("/story")}
               initial={reduceMotion ? { opacity: 1, y: 0 } : mobileEntrances.secondary.initial}
               animate={reduceMotion ? { opacity: 1, y: 0 } : mobileEntrances.secondary.animate}
               transition={reduceMotion ? undefined : mobileEntrances.secondary.transition}

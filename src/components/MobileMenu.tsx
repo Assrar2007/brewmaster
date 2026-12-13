@@ -52,6 +52,9 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
             <a className={styles.primary} href="/brew-lab" onClick={(e) => { onClose(); linkTo("/brew-lab")(e); }}>
               The Brew Lab <span>Make it yours ↗</span>
             </a>
+            <a className={styles.primary} href="/story" onClick={(e) => { onClose(); linkTo("/story")(e); }}>
+              Our Story <span>From bean to beyond ↗</span>
+            </a>
             {sections.map((item) => (
               <a key={item.href} className={styles.secondary} href={item.href} onClick={onClose}>{item.label}</a>
             ))}

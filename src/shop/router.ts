@@ -10,6 +10,7 @@ export type Route =
   | { name: "policy"; slug: string }
   | { name: "lab" }
   | { name: "vault" }
+  | { name: "story" }
   | { name: "notFound" };
 
 export function parseRoute(pathname: string): Route {
@@ -19,6 +20,7 @@ export function parseRoute(pathname: string): Route {
   if (parts[0] === "checkout" && parts.length === 1) return { name: "checkout" };
   if (parts[0] === "brew-lab" && parts.length === 1) return { name: "lab" };
   if (parts[0] === "vault" && parts.length === 1) return { name: "vault" };
+  if (parts[0] === "story" && parts.length === 1) return { name: "story" };
   if (parts[0] === "order" && parts[1]) return { name: "order", id: parts[1] };
   if (parts[0] === "policies" && parts[1]) return { name: "policy", slug: parts[1] };
   return { name: "notFound" };
