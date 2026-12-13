@@ -54,7 +54,9 @@
   position: absolute;
   inset: 0;
   isolation: isolate;
-  overflow: hidden;
+  /* Let the cup and splashes extend past the 1440×900 frame; the section viewport
+     still clips at the screen edges. Clipping here sliced the lid on tall windows. */
+  overflow: visible;
 }
 
 .layer {

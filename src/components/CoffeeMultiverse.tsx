@@ -184,7 +184,9 @@ const breathe = (duration: number, delay = 0) =>
   ({ duration: duration * 2, ease: "easeInOut", repeat: Infinity, delay }) as const;
 
 function getAsset(device: Device, flavorId: FlavorId, name: string) {
-  if (name === "cup.png") return "/figma/flavour-world/images/cups-cutout.png";
+  // Same size and placement as the shared artwork, but containing only this flavour's cup,
+  // so no tight outline mask is needed (the Figma mask sliced the top of the lid).
+  if (name === "cup.png") return `/figma/flavour-world/images/cup-only-${flavorId}.webp`;
   return `/figma/coffee-multiverse/${device}/${flavorId}/${name}`;
 }
 
@@ -208,6 +210,8 @@ function useDesktopCanvas() {
   return desktop;
 }
 
+const CUP_BLEED = 40;
+
 function CupArtwork({
   device,
   flavor,
@@ -218,18 +222,15 @@ function CupArtwork({
   reducedMotion: boolean;
 }) {
   const cup = device === "desktop" ? flavor.desktopCup : flavor.mobileCup;
-  const mask = `url("${getAsset(device, flavor.id, "cup-mask.svg")}")`;
   const cupImageStyle: CSSProperties = {
     backgroundImage: `url("${getAsset(device, flavor.id, "cup.png")}")`,
     backgroundSize: `${cup.spriteWidth}px ${cup.spriteHeight}px`,
-    backgroundPosition: `${cup.spriteX}px ${cup.spriteY}px`,
-    maskImage: mask,
-    WebkitMaskImage: mask,
-    maskSize: "100% 100%",
-    WebkitMaskSize: "100% 100%",
-    maskRepeat: "no-repeat",
-    WebkitMaskRepeat: "no-repeat",
+    // The box is grown by CUP_BLEED on every side (see .cupImage) so the full lid fits;
+    // shift the artwork by the same amount so the cup stays exactly where it was.
+    backgroundPosition: `${cup.spriteX + CUP_BLEED}px ${cup.spriteY + CUP_BLEED}px`,
+    inset: -CUP_BLEED,
   };
+
 
   return (
     <div
