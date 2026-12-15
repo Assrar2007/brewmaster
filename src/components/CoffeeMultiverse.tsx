@@ -540,7 +540,7 @@ export default function CoffeeMultiverse() {
   const viewport = useScaledCanvas(
     artboardSize[device].width,
     artboardSize[device].height,
-    desktop ? "fill" : "contain",
+    "contain",
   );
   const activeFlavor = flavors.find((flavor) => flavor.id === activeId) ?? flavors[0];
   const stageStyle = {
