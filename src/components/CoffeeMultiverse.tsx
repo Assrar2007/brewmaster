@@ -548,6 +548,11 @@ export default function CoffeeMultiverse() {
     width: artboardSize[device].width,
     height: artboardSize[device].height,
   };
+  const sceneStageStyle = {
+    ...(desktop ? viewport.fillStageStyle : viewport.stageStyle),
+    width: artboardSize[device].width,
+    height: artboardSize[device].height,
+  };
   const fadeTransition = reducedMotion ? { duration: 0 } : { duration: 0.32, ease: "easeOut" as const };
 
   const goTo = (id: FlavorId) => {
@@ -605,11 +610,15 @@ export default function CoffeeMultiverse() {
           </motion.div>
         </AnimatePresence>
 
-        <div className={styles.stage} style={stageStyle}>
+        {/* Artwork fills the screen; text and controls stay at their designed size. */}
+        <div className={styles.stage} style={sceneStageStyle}>
           <AnimatePresence mode="sync">
             <FlavorScene key={`${device}-${activeFlavor.id}-scene`} device={device} flavor={activeFlavor} reducedMotion={reducedMotion} />
           </AnimatePresence>
           {!reducedMotion && burst > 0 && <PortalBurst key={burst} device={device} />}
+        </div>
+
+        <div className={`${styles.stage} ${styles.uiStage}`} style={stageStyle}>
           <header className={styles.identity}>
             <span className={styles.brand}>BrewMaster</span>
             <span className={styles.identityRight}>

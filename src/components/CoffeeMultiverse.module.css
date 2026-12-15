@@ -878,3 +878,11 @@
   .labLink { top: 672px; left: 268px; font-size: 12px; }
   .exploreButton { left: 40px; }
 }
+
+/* Controls layer sits over the full-bleed artwork without blocking it or clipping. */
+.uiStage {
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+.uiStage > * { pointer-events: auto; }

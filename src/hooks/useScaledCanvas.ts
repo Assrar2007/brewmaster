@@ -6,7 +6,7 @@ export function useScaledCanvas(
   fit: "contain" | "cover" | "fill" = "contain",
 ) {
   const viewportRef = useRef<HTMLDivElement>(null);
-  const [layout, setLayout] = useState({ scale: 1, cover: false });
+  const [layout, setLayout] = useState({ scale: 1, cover: false, fill: 1 });
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
@@ -18,14 +18,16 @@ export function useScaledCanvas(
       const horizontalScale = width / designWidth;
       const verticalScale = height / designHeight;
       const cover = fit === "cover" && horizontalScale >= verticalScale;
+      const fill = Math.max(horizontalScale, verticalScale);
       if (fit === "fill") {
         // Fill the whole viewport, cropping whichever edge overflows, centred.
-        setLayout({ scale: Math.max(horizontalScale, verticalScale), cover: false });
+        setLayout({ scale: fill, cover: false, fill });
         return;
       }
       setLayout({
         scale: cover ? horizontalScale : Math.min(horizontalScale, verticalScale),
         cover,
+        fill,
       });
     };
 
@@ -43,6 +45,12 @@ export function useScaledCanvas(
         ? `translate(-50%, 0) scale(${layout.scale})`
         : `translate(-50%, -50%) scale(${layout.scale})`,
       transformOrigin: layout.cover ? "center top" : "center",
+    },
+    /** Same artboard scaled to cover the whole viewport (edges cropped), for full-bleed artwork. */
+    fillStageStyle: {
+      top: "50%",
+      transform: `translate(-50%, -50%) scale(${layout.fill})`,
+      transformOrigin: "center",
     },
   };
 }
